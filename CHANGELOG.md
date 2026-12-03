@@ -2,6 +2,22 @@
 
 All notable changes to **Extinction Kombat 3D** (*ExtinctionFighter*) are documented in this file.
 
+## [v0.5.0] - 2026-12-02
+
+### Added
+- **Playable Parasaurolophus (*Parasaurolophus walkeri*)**: Added `js/fighters/parasaurolophus.js`, full animation set (`js/animations/parasaurolophus/`), dedicated Blender sculptor (`tools/blender/parasaurolophus_sculptor.py`) and PBR texture generator (`tools/blender/generate_parasaurolophus_pbr_textures.py` → `assets/models/fighters/parasaurolophus.glb` + PBR albedo/normal/bump maps `parasaurolophus_*.png`), portrait (`assets/portraits/parasaurolophus.png`), and SVG emblems/species/texture assets (`assets/svg/*/parasaurolophus*.svg`).
+- **Shared UI Components (`js/menus/ui-components.js`)**: Introduced reusable menu/UI component helpers loaded via `index.html`.
+
+### Changed
+- **Postosuchus & Terror Bird Sculpt & PBR Redesign**: Rebuilt `postosuchus` (`tools/blender/postosuchus_sculptor.py`, `tools/blender/generate_postosuchus_pbr_textures.py`) and `terabird` (`tools/blender/terabird_sculptor.py`, `tools/blender/generate_terabird_pbr_textures.py`) with dedicated PBR albedo and normal maps (`assets/textures/fighters/postosuchus_*.png`, `assets/textures/fighters/terabird_*.png`).
+- **Menu & UI Overhaul**: Updated `css/style.css`, `index.html`, `js/menus/main-menu.js`, `js/menus/select-screen.js`, `js/menus/arena-chooser.js`, `js/menus/battle-screen.js`, `js/menus/campaign-map.js`, `js/menus/header.js`, `js/menus/moves-modal.js`, `js/menus/post-match.js`, `js/menus/settings-modal.js`, and `assets/mockups/main_menu_clean_bg.png`.
+- **Core & Fighter Integration**: Updated `js/core/registry.js`, `js/core/model-loader.js`, `js/core/fighter.js`, `js/core/input.js`, `js/core/match.js`, `js/core/super-attack.js`, `js/core/campaign-level.js`, `start.sh`, and `tools/generate_species_svgs.py`.
+- **Tests & Versioning**: Updated `tools/test_coherence_overhaul.js`, `tools/test_game_feel_and_super.js`, `tools/test_glb_models.js`, `tools/test_pause_functionality.js`, `tools/play_campaign_levels.js`, `tools/test_visual_overhaul.py`, `README.md`, and bumped `GAME_VERSION` to `v0.5.0`.
+
+### Removed
+- **Maiasaura**: Removed `maiasaura` fighter (`js/fighters/maiasaura.js`), animations (`js/animations/maiasaura/`), model (`assets/models/fighters/maiasaura.glb`), portrait, textures, SVGs, and legacy `tools/blender/build_batch1_herbivores.py` entry in favor of **Parasaurolophus**.
+- Removed `assets/mockups/main_menu_clean_bg.jpg` (replaced by `assets/mockups/main_menu_clean_bg.png`).
+
 ## [v0.4.0.1] - 2026-11-22
 
 ### Fixed

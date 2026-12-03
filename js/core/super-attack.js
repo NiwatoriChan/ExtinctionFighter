@@ -330,21 +330,21 @@ var SUPER_SPECS = {
             { at: 1.55, label: '☄️ CHUTE STRATOSPHÉRIQUE !', shake: 1.12, dmgRatio: 0.40, camAngle: 'launch' }
         ]
     },
-    maiasaura: {
-        name: 'Résonance du Nid',
-        subtitle: 'Triple Onde Sonique Paralysante',
+    parasaurolophus: {
+        name: 'Symphonie du Crétacé',
+        subtitle: 'Triple Onde Sonique de la Crête',
         archetype: 'beam',
-        colorHex: 0xf472b6,
-        cssColor: '#f472b6',
+        colorHex: 0xf97316,
+        cssColor: '#f97316',
         startupDuration: 0.40,
         rushSpeed: 0,
         reach: 11.0,
         baseDmgMult: 2.45,
         statusEffect: null,
         beats: [
-            { at: 0.35, label: '🔊 HARMONIQUE MATERNELLE !', shake: 0.56, dmgRatio: 0.30, camAngle: 'clash' },
+            { at: 0.35, label: '🔊 RÉSONANCE TUBULAIRE !', shake: 0.56, dmgRatio: 0.30, camAngle: 'clash' },
             { at: 0.95, label: '💥 ONDE DE CHOC SONIQUE !', shake: 0.76, dmgRatio: 0.30, camAngle: 'oblique' },
-            { at: 1.55, label: '⚡ RÉSONANCE DU NID !', shake: 1.06, dmgRatio: 0.40, camAngle: 'launch' }
+            { at: 1.55, label: '⚡ SYMPHONIE DU CRÉTACÉ !', shake: 1.06, dmgRatio: 0.40, camAngle: 'launch' }
         ]
     },
     cameroceras: {

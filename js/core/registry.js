@@ -27,7 +27,7 @@ function registerFighterAnimation(id, animObj) {
 window.registerFighterAnimation = registerFighterAnimation;
 
 // Association de chaque combattant déblocable à son Ère de Campagne (13 Ères)
-// Combattants de départ : T-Rex, Spinosaure, Maiasaura, Pachyrhinosaure, Ankylosaure, Stégosaure, Quetzalcoatlus
+// Combattants de départ : T-Rex, Spinosaure, Parasaurolophus, Pachyrhinosaure, Ankylosaure, Stégosaure, Quetzalcoatlus
 const UNLOCKABLE_FIGHTER_ERAS = {
     'anomalocaris': 1,    // Débloqué à l'Ère 1 (Cambrien)
     'cameroceras': 2,     // Débloqué à l'Ère 2 (Ordovicien)
@@ -200,7 +200,7 @@ const FIGHTER_THEMED_ARENAS = {
     spinosaurus: 'swamp',
     postosuchus: 'desert',
     pulmonoscorpius: 'swamp',
-    maiasaura: 'jungle',
+    parasaurolophus: 'jungle',
     terabird: 'storm',
     quetzal: 'storm',
     ankylo: 'boneyard',

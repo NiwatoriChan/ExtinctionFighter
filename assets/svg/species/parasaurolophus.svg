@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" width="1024" height="768">
+  <defs>
+    <linearGradient id="bodyGrad_parasaurolophus" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2d25"/>
+      <stop offset="45%" stop-color="#436552"/>
+      <stop offset="100%" stop-color="#c2995f"/>
+    </linearGradient>
+    <linearGradient id="accentGrad_parasaurolophus" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c84b28"/>
+      <stop offset="100%" stop-color="#2a4438"/>
+    </linearGradient>
+  </defs>
+  <!-- Anatomical Reference Sheet: Parasaurolophus walkeri -->
+  <g id="layer-body-side">
+    <path d="M 275,335 C 335,215 495,195 645,235 C 725,258 765,315 760,370 C 680,415 415,420 285,375 Z" fill="url(#bodyGrad_parasaurolophus)" stroke="#1c2d25" stroke-width="4"/>
+  </g>
+  <g id="layer-head-profile">
+    <path d="M 755,215 C 795,188 875,202 932,236 C 946,250 936,270 898,272 L 772,265 Z" fill="#436552" stroke="#1c2d25" stroke-width="4"/>
+  </g>
+  <g id="layer-tail-profile">
+    <path d="M 280,322 L 55,312 L 42,334 L 285,376 Z" fill="#2a4438" stroke="#1c2d25" stroke-width="4"/>
+  </g>
+  <g id="layer-appendages">
+    <path d="M 862,208 C 805,168 722,126 635,122 C 608,122 602,146 626,154 C 698,162 768,186 815,216 Z" fill="#c84b28" fill-opacity="0.82" stroke="#1c2d25" stroke-width="3"/>
+  </g>
+  <g id="layer-body-top" transform="translate(0, 120) scale(1, 0.72)">
+    <path d="M 275,500 C 345,390 505,370 655,405 C 730,425 765,465 765,500 C 765,535 730,575 655,595 C 505,630 345,610 275,500 Z" fill="#436552" fill-opacity="0.28" stroke="#c84b28" stroke-width="2" stroke-dasharray="8 6"/>
+  </g>
+</svg>

@@ -33,8 +33,11 @@ function handleEscapeOrStartAction() {
 
     // 1. Fermer le grimoire des coups
     if (isMovesModalOpen) {
-        movesModal.classList.add('hidden');
-        if (isMatchPaused && pauseModal) pauseModal.classList.remove('hidden');
+        if (typeof closeMovesModal === 'function') closeMovesModal();
+        else {
+            movesModal.classList.add('hidden');
+            if (isMatchPaused && pauseModal) pauseModal.classList.remove('hidden');
+        }
         sfx.playHit(false);
         return;
     }
@@ -61,19 +64,26 @@ function handleEscapeOrStartAction() {
         return;
     }
 
-    // 5. Sur l'écran de choix d'arène : retour à la sélection
+    // 5. Sur la carte de campagne : retour au menu principal
+    if (matchState === 'campaign_map') {
+        if (typeof closeCampaignMap === 'function') closeCampaignMap();
+        if (typeof goToMainMenu === 'function') goToMainMenu();
+        return;
+    }
+
+    // 6. Sur l'écran de choix d'arène : retour à la sélection
     if (matchState === 'arena_select') {
         if (typeof returnToSelect === 'function') returnToSelect();
         return;
     }
 
-    // 6. Sur l'écran de sélection : retour au menu principal
+    // 7. Sur l'écran de sélection : retour au menu principal
     if (matchState === 'select') {
         if (typeof goToMainMenu === 'function') goToMainMenu();
         return;
     }
 
-    // 7. Sur le menu principal : ouvrir les paramètres
+    // 8. Sur le menu principal : ouvrir les paramètres
     if (matchState === 'main_menu') {
         if (typeof openSettingsModal === 'function') openSettingsModal();
         return;
@@ -82,6 +92,9 @@ function handleEscapeOrStartAction() {
 
 // 1. ÉCOUTEURS CLAVIER (Conservés & enrichis)
 window.addEventListener('keydown', (e) => {
+    if (typeof EF_UI !== 'undefined' && EF_UI.setInputMode) {
+        EF_UI.setInputMode('keyboard');
+    }
     // Empêcher le défilement de la page avec Espace ou les Flèches pendant un combat
     if (matchState !== 'select' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
         e.preventDefault();
@@ -182,7 +195,8 @@ window.addEventListener('keydown', (e) => {
         e.preventDefault();
         sfx.playHit(false);
         if (gameMode === 'campaign') {
-            startMatch();
+            if (typeof launchCampaignFromSelectScreen === 'function') launchCampaignFromSelectScreen();
+            else startMatch();
         } else {
             openArenaChooser();
         }
@@ -210,7 +224,9 @@ window.addEventListener('keydown', (e) => {
         if (e.code === 'Enter' || e.code === 'Space') {
             e.preventDefault();
             sfx.playHit(false);
-            startMatch();
+            const fightBtn = document.getElementById('btnArenaFight');
+            if (fightBtn) fightBtn.click();
+            else startMatch();
             return;
         }
     }
@@ -431,9 +447,19 @@ window.addEventListener('mousemove', (e) => {
     }
 });
 
+window.addEventListener('mousedown', () => {
+    clearGamepadFocus();
+    if (typeof EF_UI !== 'undefined' && EF_UI.setInputMode) {
+        EF_UI.setInputMode('keyboard');
+    }
+});
+
 // Notifications toast pour la connexion/déconnexion de manettes
 window.addEventListener('gamepadconnected', (e) => {
     gamepadActive = true;
+    if (typeof EF_UI !== 'undefined' && EF_UI.setInputMode) {
+        EF_UI.setInputMode('gamepad');
+    }
     const name = (e.gamepad.id || 'Manette').split('(')[0].trim();
     showGamepadToast(`🎮 MANETTE DÉTECTÉE : ${name}`);
     updateGamepadHelperHUD();
@@ -572,6 +598,17 @@ function isGpBtnDown(pad, btnIndex) {
 }
 
 const _gpTriggerTrackers = {};
+const _gpAxisCalibration = {};
+
+// Virtual mice / touchpads / tablets (e.g. Sunshine "libvirtualhid Mouse (Absolute)")
+// get exposed as joysticks on Linux; their cursor position reads as a held stick.
+function isPhantomGamepad(rawPad) {
+    const id = String(rawPad.id || '').toLowerCase();
+    if (/mouse|touchpad|trackpad|tablet|stylus|pen\b|keyboard|virtualhid/.test(id)) return true;
+    const nAxes = rawPad.axes ? rawPad.axes.length : 0;
+    const nBtns = rawPad.buttons ? rawPad.buttons.length : 0;
+    return nAxes <= 2 && nBtns <= 5;
+}
 
 function _evalTriggerAxis(trackKey, rawVal) {
     if (typeof rawVal !== 'number' || Number.isNaN(rawVal)) return false;
@@ -601,7 +638,18 @@ function normalizeSingleGamepad(rawPad, slotKey = 'p1') {
     const id = String(rawPad.id || '').toLowerCase();
     const mapping = String(rawPad.mapping || '');
     const isStandard = mapping === 'standard';
-    const rawAxes = Array.isArray(rawPad.axes) ? rawPad.axes : (rawPad.axes ? Array.from(rawPad.axes) : []);
+    const srcAxes = Array.isArray(rawPad.axes) ? rawPad.axes : (rawPad.axes ? Array.from(rawPad.axes) : []);
+    // Rest-calibration: ignore any axis until it has been observed centered once.
+    // Fixes pads whose unused/trigger/hat axes rest at -1 (read as permanent "left"/"up").
+    const calKey = `${slotKey}:${rawPad.index}:${id}`;
+    const cal = _gpAxisCalibration[calKey] || (_gpAxisCalibration[calKey] = []);
+    const rawAxes = srcAxes.map((v, i) => {
+        if (typeof v !== 'number' || Number.isNaN(v)) return 0;
+        if (!cal[i] && Math.abs(v) < 0.3) cal[i] = true;
+        return cal[i] ? v : 0;
+    });
+    // Triggers legitimately rest at -1: give the trigger tracker the true values.
+    const trigAxes = srcAxes;
     const rawBtns = Array.isArray(rawPad.buttons) ? rawPad.buttons : (rawPad.buttons ? Array.from(rawPad.buttons) : []);
 
     const isBtnOn = (idx) => {
@@ -629,8 +677,8 @@ function normalizeSingleGamepad(rawPad, slotKey = 'p1') {
         // axes[0..1]=L-Stick, axes[2..3]=R-Stick, axes[4]=R2(RT), axes[5]=L2(LT), axes[6..7]=D-Pad
         rx = rawAxes[2] || 0;
         ry = rawAxes[3] || 0;
-        const rtPressed = _evalTriggerAxis(`${slotKey}:stadia_rt`, rawAxes[4]) || isBtnOn(11) || isBtnOn(12);
-        const ltPressed = _evalTriggerAxis(`${slotKey}:stadia_lt`, rawAxes[5]);
+        const rtPressed = _evalTriggerAxis(`${slotKey}:stadia_rt`, trigAxes[4]) || isBtnOn(11) || isBtnOn(12);
+        const ltPressed = _evalTriggerAxis(`${slotKey}:stadia_lt`, trigAxes[5]);
         buttons[6] = { pressed: ltPressed, value: ltPressed ? 1 : 0 };
         buttons[7] = { pressed: rtPressed, value: rtPressed ? 1 : 0 };
         buttons[8] = { pressed: isBtnOn(6), value: isBtnOn(6) ? 1 : 0 };  // Options / Select
@@ -648,8 +696,8 @@ function normalizeSingleGamepad(rawPad, slotKey = 'p1') {
         // axes[0..1]=L-Stick, axes[2]=LT, axes[3..4]=R-Stick, axes[5]=RT, axes[6..7]=D-Pad
         rx = rawAxes[3] || 0;
         ry = rawAxes[4] || 0;
-        const ltPressed = _evalTriggerAxis(`${slotKey}:xpad_lt`, rawAxes[2]);
-        const rtPressed = _evalTriggerAxis(`${slotKey}:xpad_rt`, rawAxes[5]);
+        const ltPressed = _evalTriggerAxis(`${slotKey}:xpad_lt`, trigAxes[2]);
+        const rtPressed = _evalTriggerAxis(`${slotKey}:xpad_rt`, trigAxes[5]);
         buttons[6] = { pressed: ltPressed, value: ltPressed ? 1 : 0 };
         buttons[7] = { pressed: rtPressed, value: rtPressed ? 1 : 0 };
         buttons[8] = { pressed: isBtnOn(6), value: isBtnOn(6) ? 1 : 0 };
@@ -664,8 +712,8 @@ function normalizeSingleGamepad(rawPad, slotKey = 'p1') {
         buttons[15] = { pressed: hatX > 0.4 || isBtnOn(15), value: (hatX > 0.4 || isBtnOn(15)) ? 1 : 0 };
     } else if (hasExtendedAxes) {
         // Standard mapping with extra trigger/hat axes exposed alongside buttons
-        const ax4Trig = isStadia ? _evalTriggerAxis(`${slotKey}:std_ax4`, rawAxes[4]) : false;
-        const ax5Trig = _evalTriggerAxis(`${slotKey}:std_ax5`, rawAxes[5]);
+        const ax4Trig = isStadia ? _evalTriggerAxis(`${slotKey}:std_ax4`, trigAxes[4]) : false;
+        const ax5Trig = _evalTriggerAxis(`${slotKey}:std_ax5`, trigAxes[5]);
         if (isStadia) {
             if (ax4Trig) buttons[7] = { pressed: true, value: 1 };
             if (ax5Trig) buttons[6] = { pressed: true, value: 1 };
@@ -838,8 +886,9 @@ function handleGamepadSettingsModal(pad, dt) {
     const slider = activeRow.querySelector('.bone-slider-wrapper');
     const toggleCapsule = activeRow.querySelector('.toggle-onoff-capsule');
     const toggleDisplay = activeRow.querySelector('.toggle-mode-bar');
-    const gfxPicker = activeRow.querySelector('#gfxPicker');
-    const aiPicker = activeRow.querySelector('#aiPicker');
+    const segmentGroup = activeRow.querySelector('#gfxPicker, #aiPicker, #touchControlsPicker')
+        || (activeRow.querySelector('.gfx-segment-btn') ? activeRow : null);
+    const actionBtn = activeRow.querySelector('.settings-action-btn');
 
     // A. Slider en os (Volume, Shake, etc.)
     if (slider) {
@@ -861,7 +910,7 @@ function handleGamepadSettingsModal(pad, dt) {
         }
     }
 
-    // B. Toggle ON / OFF (Gore & Blood, Subtitles, Sound)
+    // B. Toggle ON / OFF (Gore & Blood, Subtitles, Sound, AI HUD)
     if (toggleCapsule && (btnA || nav === 'left' || nav === 'right')) {
         toggleCapsule.click();
     }
@@ -871,37 +920,22 @@ function handleGamepadSettingsModal(pad, dt) {
         toggleDisplay.click();
     }
 
-    // D. GFX Picker (Video tab)
-    if (gfxPicker) {
-        const qOpts = ['low', 'medium', 'high', 'ultra'];
-        let curQIdx = qOpts.indexOf(settingsGraphicsSignal.value);
-        if (curQIdx === -1) curQIdx = 2;
-        if (nav === 'left') {
-            const nextQ = qOpts[Math.max(0, curQIdx - 1)];
-            const btn = gfxPicker.querySelector(`[data-gfx="${nextQ}"]`);
-            if (btn) btn.click();
-        } else if (nav === 'right' || btnA) {
-            const nextQ = qOpts[(curQIdx + 1) % qOpts.length];
-            const btn = gfxPicker.querySelector(`[data-gfx="${nextQ}"]`);
-            if (btn) btn.click();
+    // D. Sélecteurs segmentés uniformes (.gfx-segment-btn : Qualité, Difficulté IA, Contrôles tactiles)
+    if (segmentGroup) {
+        const segmentBtns = Array.from(segmentGroup.querySelectorAll('.gfx-segment-btn'));
+        if (segmentBtns.length > 0 && (nav === 'left' || nav === 'right' || btnA)) {
+            let curIdx = segmentBtns.findIndex(b => b.classList.contains('active'));
+            if (curIdx === -1) curIdx = 0;
+            const nextIdx = nav === 'left'
+                ? Math.max(0, curIdx - 1)
+                : (curIdx + 1) % segmentBtns.length;
+            segmentBtns[nextIdx].click();
         }
     }
 
-    // E. AI Picker (Controls tab)
-    if (aiPicker) {
-        const aiOpts = ['easy', 'normal', 'hard', 'very_hard'];
-        const curVal = settingsAiDiffSignal.value === 'brutal' ? 'very_hard' : settingsAiDiffSignal.value;
-        let curAiIdx = aiOpts.indexOf(curVal);
-        if (curAiIdx === -1) curAiIdx = 1;
-        if (nav === 'left') {
-            const nextAi = aiOpts[Math.max(0, curAiIdx - 1)];
-            const btn = aiPicker.querySelector(`[data-ai="${nextAi}"]`);
-            if (btn) btn.click();
-        } else if (nav === 'right' || btnA) {
-            const nextAi = aiOpts[(curAiIdx + 1) % aiOpts.length];
-            const btn = aiPicker.querySelector(`[data-ai="${nextAi}"]`);
-            if (btn) btn.click();
-        }
+    // E. Boutons d'action dans les paramètres (ex: Ouvrir le Grimoire)
+    if (actionBtn && btnA) {
+        actionBtn.click();
     }
 }
 
@@ -1043,8 +1077,13 @@ function handleGamepadMainMenu(pad, dt) {
     }
     if (isGpBtnJustPressed(0, 8)) { // Select = Grimoire
         sfx.playHit(false);
-        if (typeof renderMovesModalList === 'function') renderMovesModalList();
-        document.getElementById('movesModal').classList.remove('hidden');
+        if (typeof openMovesModal === 'function') {
+            openMovesModal();
+        } else {
+            if (typeof renderMovesModalList === 'function') renderMovesModalList();
+            const modal = document.getElementById('movesModal');
+            if (modal) modal.classList.remove('hidden');
+        }
     }
 }
 
@@ -1126,7 +1165,8 @@ function handleGamepadSelectScreen(pad, pad2, dt) {
                     openArenaChooser();
                 }
             } else if (gameMode === 'campaign') {
-                startMatch();
+                if (typeof launchCampaignFromSelectScreen === 'function') launchCampaignFromSelectScreen();
+                else startMatch();
             } else {
                 openArenaChooser();
             }
@@ -1245,7 +1285,7 @@ function handleGamepadArenaScreen(pad, dt) {
             sfx.playHit(false);
         }
 
-        const activeCard = arenaCards[1] || arenaCards[0];
+        const activeCard = document.querySelector('#arenaCardsGrid .arena-carousel-card.active') || arenaCards[0];
         if (activeCard) setGamepadFocus(activeCard);
 
         if (isGpBtnJustPressed(0, 0)) { // A sur la carte d'arène -> lancer le combat
@@ -1297,7 +1337,14 @@ function handleGamepadArenaScreen(pad, dt) {
 
 // G. COMBAT EN ARÈNE 3D
 function handleGamepadBattle(pad, pad2, dt) {
-    if (isCombatInputLocked() || isMatchPaused) return;
+    if (isCombatInputLocked() || isMatchPaused) {
+        touchState.left = false;
+        touchState.right = false;
+        touchState.up = false;
+        touchState.down = false;
+        touchState.guard = false;
+        return;
+    }
 
     // Raccourcis universels pendant le combat
     if (isGpBtnJustPressed(0, 9)) { // Start = Pause & Menu Options
@@ -1504,7 +1551,7 @@ function pollGamepadInputs(dt = 0.016, now = performance.now()) {
     if (pads) {
         for (let i = 0; i < pads.length; i++) {
             const raw = pads[i];
-            if (raw && raw.connected !== false) {
+            if (raw && raw.connected !== false && !isPhantomGamepad(raw)) {
                 const norm = normalizeSingleGamepad(raw, `slot_${i}`);
                 if (norm) normList.push(norm);
             }
@@ -1539,6 +1586,9 @@ function pollGamepadInputs(dt = 0.016, now = performance.now()) {
     }
 
     gamepadActive = true;
+    if ((isPadActive(pad1) || isPadActive(pad2)) && typeof EF_UI !== 'undefined' && EF_UI.setInputMode) {
+        EF_UI.setInputMode('gamepad');
+    }
 
     // Mise à jour de l'historique des boutons pour J1
     if (pad1) {

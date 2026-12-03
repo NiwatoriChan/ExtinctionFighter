@@ -1,11 +1,15 @@
 /* ============================================================================
  * COMBATTANT : POSTOSUCHUS (Postosuchus Kirkpatricki)
- * Modèle 3D paléontologique stylisé "Cartoon Mature / Primal" validé sous Blender 5.2.3:
- *   - Textures PBR procédurales 1024x1024 (écailles rugueuses carmin volcanique & charbon,
- *     double rangée d'ostéodermes carénés dorsaux, balafres du Trias, ventre rose-saumon)
- *   - Silhouette de rauisuchien carnassier : crâne haut et étroit, mâchoires en tenaille
- *   - Double crête sourcilière proéminente, dents ziphodontes crénelées
- *   - Posture semi-bipède / quadrupède athlétique et queue annelée
+ * Modèle 3D paléontologique haute définition (TTU-P 9000 / Weinbaum 2011, 2013 /
+ * Bishop et al. 2021) sculpté sous Blender 5.2.3 (tools/blender/postosuchus_sculptor.py):
+ *   - Textures PBR dédiées 1024x1024 (albedo + tangent-space normal maps : écailles
+ *     pavées cuivre-terracotta & ombre volcanique, selle dorsale sombre, queue annelée,
+ *     gastralia ventrales ocre-sable, cicatrice maxillaire et iris ambre-or fendu)
+ *   - Crâne haut et comprimé de rauisuchien : crêtes préfrontales sourcilières massives,
+ *     encoche subnariale, mandibule antérieure redressée & crocs ziphodontes crénelés
+ *   - Double rangée d'ostéodermes carénés 3D sculptés de la nuque à la queue + bosses cervicales
+ *   - Disproportion authentique des membres : puissants piliers postérieurs & posture
+ *     quadrupède / semi-bipède facultative
  * ============================================================================ */
 
 registerFighter({

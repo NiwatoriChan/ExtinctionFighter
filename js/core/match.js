@@ -136,6 +136,10 @@ function startMatch() {
 
     if (typeof mainMenuVisibleSignal !== 'undefined') mainMenuVisibleSignal.value = false;
     if (typeof campaignMapVisibleSignal !== 'undefined') campaignMapVisibleSignal.value = false;
+    if (typeof stopMainMenuEmberCanvas === 'function') stopMainMenuEmberCanvas();
+    if (typeof stopSelectScreenEmberCanvas === 'function') stopSelectScreenEmberCanvas();
+    if (typeof stopArenaEmberCanvas === 'function') stopArenaEmberCanvas();
+    if (typeof stopCampaignEmberCanvas === 'function') stopCampaignEmberCanvas();
     const campScreen = document.getElementById('campaignScreen');
     if (campScreen) campScreen.classList.add('hidden');
 
@@ -157,10 +161,17 @@ function startMatch() {
     }
     const smashHud = document.getElementById('campaignSmashHUD');
     if (smashHud) smashHud.remove();
-    const btnBack = document.getElementById('btnBackToSelect');
-    if (btnBack) btnBack.classList.add('hidden');
-    const btnCam = document.getElementById('btnResetCam');
-    if (btnCam) btnCam.classList.add('hidden');
+    const matchPill = document.getElementById('battleTopMatchPill');
+    if (matchPill) {
+        const arenaTitle = (typeof ARENA_DESCRIPTIONS !== 'undefined' && ARENA_DESCRIPTIONS[currentArena])
+            ? ARENA_DESCRIPTIONS[currentArena].title
+            : String(currentArena || 'ARÈNE').toUpperCase();
+        matchPill.textContent = arenaTitle;
+    }
+    if (typeof EF_UI !== 'undefined') {
+        if (EF_UI.applyTouchControlsVisibility) EF_UI.applyTouchControlsVisibility();
+        if (EF_UI.applyAiTelemetryVisibility) EF_UI.applyAiTelemetryVisibility();
+    }
     const pmmMenu = document.getElementById('postMatchMenu');
     if (pmmMenu) pmmMenu.classList.add('hidden');
 

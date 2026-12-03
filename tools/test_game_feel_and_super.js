@@ -848,7 +848,7 @@ function testInvariant4_Canonical21SpeciesPassives() {
     assert.strictEqual(h.roster.length, 21, `Expected 21 playable fighters in DINO_ROSTER, found ${h.roster.length}`);
 
     const EXPECTED_HEAVY = ['apato', 'ankylo', 'pachyrhino', 'stegosaurus', 'giantsloth', 'dragon', 'dunkleosteus', 'cameroceras'];
-    const EXPECTED_SPEED = ['smilodon', 'terabird', 'quetzal', 'pulmonoscorpius', 'maiasaura', 'postosuchus', 'anomalocaris', 'jaekelopterus', 'gorgonopsia'];
+    const EXPECTED_SPEED = ['smilodon', 'terabird', 'quetzal', 'pulmonoscorpius', 'parasaurolophus', 'postosuchus', 'anomalocaris', 'jaekelopterus', 'gorgonopsia'];
     const EXPECTED_BRAWLER = ['trex', 'spinosaurus', 'therizino', 'dimetrodon'];
 
     for (const dino of h.roster) {

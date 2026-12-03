@@ -14,7 +14,7 @@ usage() {
 Usage: ./start.sh [OPTIONS]
 
 Starts a local HTTP server (with Cache-Control: no-store so updated .glb models
-always load fresh) and opens Extinction Kombat 3D in your browser.
+always load fresh) and opens Extinction Fighter 3D in your browser.
 
 Options:
   --unlock-all    Open directly on Character Select with all 16 fighters unlocked
@@ -133,7 +133,7 @@ def main():
     unlock_url = f"{base_url}/?screen=select&unlock=all"
 
     print("============================================================", flush=True)
-    print("  EXTINCTION KOMBAT 3D - Local Server Ready", flush=True)
+    print("  EXTINCTION FIGHTER 3D - Local Server Ready", flush=True)
     print(f"  Game URL        : {launch_url}", flush=True)
     print(f"  All 16 Fighters : {unlock_url}", flush=True)
     print("  Cache-Control   : no-store (fresh GLB/JS reload enabled)", flush=True)

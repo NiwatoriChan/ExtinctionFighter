@@ -997,6 +997,10 @@ function startCampaignEraLevel(era, customP1Dino = null) {
     isMatchPaused = false;
 
     if (typeof closeCampaignMap === 'function') closeCampaignMap();
+    if (typeof stopMainMenuEmberCanvas === 'function') stopMainMenuEmberCanvas();
+    if (typeof stopSelectScreenEmberCanvas === 'function') stopSelectScreenEmberCanvas();
+    if (typeof stopArenaEmberCanvas === 'function') stopArenaEmberCanvas();
+    if (typeof stopCampaignEmberCanvas === 'function') stopCampaignEmberCanvas();
     const mmScreen = document.getElementById('mainMenu');
     if (mmScreen) mmScreen.classList.add('hidden');
     const csScreen = document.getElementById('campaignScreen');
@@ -1012,6 +1016,15 @@ function startCampaignEraLevel(era, customP1Dino = null) {
     if (btScreen) {
         btScreen.classList.remove('hidden');
         btScreen.classList.add('flex');
+    }
+
+    const matchPill = document.getElementById('battleTopMatchPill');
+    if (matchPill && era) {
+        matchPill.textContent = era.name || 'CAMPAGNE';
+    }
+    if (typeof EF_UI !== 'undefined') {
+        if (EF_UI.applyTouchControlsVisibility) EF_UI.applyTouchControlsVisibility();
+        if (EF_UI.applyAiTelemetryVisibility) EF_UI.applyAiTelemetryVisibility();
     }
 
     // Masquer le HUD 1v1 classique pendant les niveaux Smash Melee
@@ -1271,71 +1284,87 @@ function spawnEraBossMonster(bossWave) {
 }
 
 // 7. GESTION DU HUD SMASH MELEE (STOCKS, VAGUES, PV JOUEUR, MINIONS, BARRE DE BOSS)
+function renderCampaignStockIconsHtml(count) {
+    const ic = (typeof EF_UI !== 'undefined' && EF_UI.ICONS && EF_UI.ICONS.shield)
+        ? EF_UI.ICONS.shield
+        : '<span class="inline-block w-3.5 h-3.5 rounded-full bg-sky-400"></span>';
+    let html = '';
+    for (let i = 0; i < count; i++) {
+        html += `<span class="text-sky-400 filter drop-shadow-[0_0_6px_rgba(56,189,248,0.7)]">${ic}</span>`;
+    }
+    return html || '<span class="text-xs text-red-400 font-bold uppercase">DERNIÈRE VIE !</span>';
+}
+
 function mountCampaignSmashHUD(era) {
     let existing = document.getElementById('campaignSmashHUD');
     if (existing) existing.remove();
 
     const hazardName = era.hazard ? era.hazard.name : 'Combat Standard';
     const p1Name = (fighter1 && fighter1.dino) ? fighter1.dino.name : 'COMBATTANT';
+    const p1Id = (fighter1 && fighter1.dino) ? fighter1.dino.id : 'trex';
+    const p1Portrait = (typeof getFighterPortraitUrl === 'function')
+        ? getFighterPortraitUrl(p1Id)
+        : `assets/portraits/${p1Id}.png`;
     const p1MaxHp = (fighter1 && fighter1.maxHp) ? fighter1.maxHp : 1050;
     const totalWaves = (era && Array.isArray(era.waves) && era.waves.length > 0) ? era.waves.length : 3;
+    const boltIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS && EF_UI.ICONS.bolt) ? EF_UI.ICONS.bolt.replace('w-4 h-4', 'w-3 h-3') : '';
 
     const hudHtml = `
-        <div id="campaignSmashHUD" class="absolute inset-0 pointer-events-none z-30 flex flex-col justify-between p-3 select-none">
+        <div id="campaignSmashHUD" class="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between pt-11 px-3 pb-3 select-none">
             <!-- Couche des barres de PV flottantes des ennemis / minions -->
-            <div id="campaignMinionHpLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+            <div id="campaignMinionHpLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
 
-            <!-- Top Container (Player HP + Era info + Banner + Stocks + Boss Bar) -->
-            <div class="w-full flex flex-col items-center gap-2 relative z-30">
-                <!-- Top Smash Era Bar -->
-                <div class="w-full flex items-start justify-between gap-2">
-                    <!-- Left: Player HP Bar & Era Info -->
+            <!-- Conteneur supérieur (PV Joueur + Info Ère + Bannière + Vies/Score + Barre de Boss) -->
+            <div class="w-full flex flex-col items-center gap-2 relative z-20">
+                <div class="w-full flex items-start justify-between gap-3">
+                    <!-- Gauche : Carte Joueur 1 + Badge d'Ère (Visual Language #1) -->
                     <div class="flex flex-col gap-1.5">
-                        <!-- P1 Player Health & Rage Card -->
-                        <div class="flex flex-col gap-1 bg-stone-950/90 border-2 border-sky-500/75 rounded-2xl p-2 px-3.5 shadow-2xl backdrop-blur-sm min-w-[230px] sm:min-w-[290px]">
-                            <div class="flex items-center justify-between gap-2">
-                                <span id="smashP1Name" class="font-cinzel font-black text-sky-300 text-xs sm:text-sm uppercase tracking-wider">${p1Name}</span>
-                                <span id="smashP1HpText" class="font-chakra font-black text-xs text-emerald-300">${p1MaxHp} / ${p1MaxHp} PV</span>
+                        <div class="ef-stat-plaque flex items-center gap-2.5 p-2 px-3 border border-sky-500/70 min-w-[250px] sm:min-w-[310px]">
+                            <div class="w-11 h-11 rounded-lg overflow-hidden border-2 border-sky-400/90 bg-stone-950 shrink-0 shadow">
+                                <img src="${p1Portrait}" alt="${p1Name}" class="w-full h-full object-cover">
                             </div>
-                            <div class="w-full h-3.5 bg-stone-900 rounded-full border border-stone-700 overflow-hidden relative">
-                                <div id="smashP1HpBar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-lime-300 rounded-full transition-all duration-150" style="width: 100%;"></div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <div class="flex-1 h-1.5 bg-stone-900 rounded-full overflow-hidden border border-stone-800">
-                                    <div id="smashP1RageBar" class="h-full bg-gradient-to-r from-cyan-500 via-amber-400 to-red-500 transition-all duration-150" style="width: 0%;"></div>
+                            <div class="flex-1 flex flex-col gap-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="smashP1Name" class="font-cinzel font-black text-sky-200 text-xs sm:text-sm uppercase tracking-wider truncate">${p1Name}</span>
+                                    <span id="smashP1HpText" class="font-chakra font-bold text-xs text-amber-300 shrink-0">${p1MaxHp} / ${p1MaxHp} PV</span>
                                 </div>
-                                <span id="smashP1RageBadge" class="font-chakra font-black text-[9px] text-cyan-300 uppercase">RAGE 0%</span>
+                                <div class="w-full h-3.5 stone-frame-heavy rounded-md overflow-hidden relative p-0.5 bg-stone-950">
+                                    <div id="smashP1HpBar" class="h-full health-bar-molten rounded transition-all duration-150" style="width: 100%;"></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="flex-1 h-1.5 bg-stone-950 rounded-full overflow-hidden border border-stone-700">
+                                        <div id="smashP1RageBar" class="h-full fury-bar-cyan transition-all duration-150" style="width: 0%;"></div>
+                                    </div>
+                                    <span id="smashP1RageBadge" class="font-chakra font-bold text-[9px] text-sky-300 uppercase">RAGE 0%</span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Era Badge -->
-                        <div class="flex items-center gap-2.5 bg-stone-950/85 border border-amber-500/60 rounded-2xl p-1.5 px-3 shadow-xl backdrop-blur-sm">
-                            <img src="${era.logo}" alt="${era.name}" class="w-9 h-9 object-contain filter drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]">
-                            <div class="flex flex-col">
-                                <span class="font-cinzel font-black text-amber-200 text-xs tracking-wider leading-tight">${era.name}</span>
+                        <div class="ef-stat-plaque flex items-center gap-2.5 p-1.5 px-3 border border-amber-500/45">
+                            <img src="${era.logo}" alt="${era.name}" class="w-8 h-8 object-contain filter drop-shadow-[0_0_8px_rgba(245,158,11,0.75)] shrink-0">
+                            <div class="flex flex-col min-w-0">
+                                <span class="font-cinzel font-black text-amber-200 text-xs tracking-wider leading-tight truncate">${era.name}</span>
                                 <div class="flex items-center gap-2">
                                     <span id="smashHudWaveIndicator" class="font-chakra font-bold text-[11px] text-amber-400/90 tracking-widest uppercase">VAGUE 1 / ${totalWaves}</span>
-                                    <span id="smashHudObjectiveTimer" class="hidden font-chakra font-black text-[11px] text-cyan-300 bg-cyan-950/80 border border-cyan-500/60 px-1.5 py-0.2 rounded uppercase"></span>
+                                    <span id="smashHudObjectiveTimer" class="hidden font-chakra font-bold text-[10px] text-sky-300 bg-sky-950/80 border border-sky-500/60 px-1.5 py-0.2 rounded uppercase"></span>
                                 </div>
-                                <span id="smashHudHazardBadge" class="font-chakra font-bold text-[10px] text-stone-300 tracking-wide">⚡ ${hazardName}</span>
+                                <span id="smashHudHazardBadge" class="font-chakra font-bold text-[10px] text-stone-300 tracking-wide inline-flex items-center gap-1">${boltIc} <span>${hazardName}</span></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Center: Wave Announcement Banner -->
-                    <div id="smashWaveBanner" class="hidden flex flex-col items-center justify-center bg-gradient-to-r from-red-950/90 via-black/95 to-red-950/90 border-y-2 border-amber-400 py-1.5 px-8 rounded-lg shadow-2xl">
+                    <!-- Centre : Bannière de Vague -->
+                    <div id="smashWaveBanner" class="hidden ef-slab-panel flex flex-col items-center justify-center border-y-2 border-amber-400 py-2 px-8">
                         <span id="smashWaveBannerTitle" class="font-cinzel font-black text-lg sm:text-2xl text-amber-200 uppercase tracking-widest drop-shadow"></span>
                         <span id="smashWaveBannerSub" class="font-chakra font-bold text-xs text-stone-300 uppercase tracking-wider"></span>
                     </div>
 
-                    <!-- Right: Stocks (Lives) & Score -->
-                    <div class="flex items-center gap-4 bg-stone-950/85 border border-amber-500/60 rounded-2xl p-2 px-4 shadow-2xl backdrop-blur-sm">
+                    <!-- Droite : Vies Restantes & Score -->
+                    <div class="ef-stat-plaque flex items-center gap-4 p-2.5 px-4 border border-amber-500/50">
                         <div class="flex flex-col items-end">
                             <span class="font-chakra text-[10px] text-stone-400 font-bold uppercase tracking-wider">VIES RESTANTES</span>
-                            <div id="smashHudStockIcons" class="flex items-center gap-1.5 mt-0.5">
-                                <span class="text-xl filter drop-shadow">🦖</span>
-                                <span class="text-xl filter drop-shadow">🦖</span>
-                                <span class="text-xl filter drop-shadow">🦖</span>
+                            <div id="smashHudStockIcons" class="flex items-center gap-1.5 mt-1">
+                                ${renderCampaignStockIconsHtml(3)}
                             </div>
                         </div>
                         <div class="w-px h-8 bg-stone-700"></div>
@@ -1346,21 +1375,20 @@ function mountCampaignSmashHUD(era) {
                     </div>
                 </div>
 
-                <!-- Colossal Boss Health Bar (Center-Top, directly under top bar) -->
+                <!-- Barre de PV Colossale du Boss -->
                 <div id="colossalBossBarContainer" class="hidden w-full max-w-2xl mx-auto flex flex-col items-center mt-1 pointer-events-none">
                     <div class="w-full flex items-center justify-between px-3 mb-1">
-                        <span id="bossBarName" class="font-cinzel font-black text-sm text-red-300 tracking-wider drop-shadow flex items-center gap-1.5">
-                            💀 BOSS APEX
+                        <span id="bossBarName" class="ef-hud-name-plaque font-cinzel font-black text-xs sm:text-sm text-red-300 tracking-wider flex items-center gap-1.5">
+                            BOSS APEX
                         </span>
-                        <span id="bossBarHpText" class="font-chakra font-black text-xs text-amber-200">2500 / 2500 HP</span>
+                        <span id="bossBarHpText" class="font-chakra font-bold text-xs text-amber-200 bg-stone-950/80 px-2 py-0.5 rounded border border-stone-700">2500 / 2500 PV</span>
                     </div>
-                    <div class="w-full h-5 bg-stone-950/90 rounded-full border-2 border-red-600/80 overflow-hidden relative shadow-[0_0_25px_rgba(239,68,68,0.7)]">
-                        <div id="bossBarFill" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 rounded-full transition-all duration-150" style="width: 100%;"></div>
+                    <div class="w-full h-5 stone-frame-heavy rounded-lg border-2 border-red-600/80 overflow-hidden relative p-0.5 bg-stone-950 shadow-[0_0_24px_rgba(239,68,68,0.65)]">
+                        <div id="bossBarFill" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 rounded transition-all duration-150" style="width: 100%;"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Spacer / Subtle Footer Controls -->
             <div class="w-full flex justify-between items-end"></div>
         </div>
     `;
@@ -1381,16 +1409,15 @@ function showBossHealthBarUI(bossWave) {
     const nameEl = document.getElementById('bossBarName');
     const fillEl = document.getElementById('bossBarFill');
     if (bossWave && bossWave.isDemiBoss) {
-        if (nameEl) nameEl.textContent = `⚔️ DEMI-BOSS : ${bossWave.bossName}`;
-        if (fillEl) fillEl.className = 'h-full bg-gradient-to-r from-amber-700 via-orange-500 to-yellow-400 rounded-full transition-all duration-150';
+        if (nameEl) nameEl.textContent = `DEMI-BOSS : ${bossWave.bossName}`;
+        if (fillEl) fillEl.className = 'h-full bg-gradient-to-r from-amber-700 via-orange-500 to-yellow-400 rounded transition-all duration-150';
     } else {
-        if (nameEl) nameEl.textContent = `👑 BOSS : ${bossWave.bossName}`;
-        if (fillEl) fillEl.className = 'h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 rounded-full transition-all duration-150';
+        if (nameEl) nameEl.textContent = `BOSS : ${bossWave.bossName}`;
+        if (fillEl) fillEl.className = 'h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-500 rounded transition-all duration-150';
     }
 }
 
 function updateCampaignSmashHUD() {
-    // PV et Rage du joueur (visibles dès la Vague 1)
     if (typeof fighter1 !== 'undefined' && fighter1) {
         const hpEl = document.getElementById('smashP1HpBar');
         const hpTxt = document.getElementById('smashP1HpText');
@@ -1399,24 +1426,21 @@ function updateCampaignSmashHUD() {
         const p1Pct = Math.max(0, Math.min(100, (fighter1.hp / Math.max(1, fighter1.maxHp)) * 100));
         if (hpEl) {
             hpEl.style.width = `${p1Pct.toFixed(1)}%`;
-            hpEl.className = p1Pct > 45
-                ? 'h-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-lime-300 rounded-full transition-all duration-150'
-                : (p1Pct > 22
-                    ? 'h-full bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-300 rounded-full transition-all duration-150'
-                    : 'h-full bg-gradient-to-r from-red-700 via-red-500 to-orange-400 rounded-full transition-all duration-150 animate-pulse');
+            hpEl.className = p1Pct > 22
+                ? 'h-full health-bar-molten rounded transition-all duration-150'
+                : 'h-full bg-gradient-to-r from-red-700 via-red-500 to-orange-400 rounded transition-all duration-150 animate-pulse';
         }
         if (hpTxt) hpTxt.textContent = `${Math.max(0, Math.round(fighter1.hp))} / ${fighter1.maxHp} PV`;
         const rageVal = Math.max(0, Math.min(100, fighter1.rage || 0));
         if (rageBar) rageBar.style.width = `${rageVal.toFixed(1)}%`;
         if (rageBadge) {
-            rageBadge.textContent = rageVal >= 100 ? '⚡ SUPER PRÊT !' : `RAGE ${Math.floor(rageVal)}%`;
+            rageBadge.textContent = rageVal >= 100 ? 'SUPER PRÊT !' : `RAGE ${Math.floor(rageVal)}%`;
             rageBadge.className = rageVal >= 100
-                ? 'font-chakra font-black text-[9px] text-amber-300 uppercase animate-pulse'
-                : 'font-chakra font-black text-[9px] text-cyan-300 uppercase';
+                ? 'font-chakra font-bold text-[9px] text-amber-300 uppercase animate-pulse'
+                : 'font-chakra font-bold text-[9px] text-sky-300 uppercase';
         }
     }
 
-    // Vague
     const totalWaves = (activeCampaignEra && Array.isArray(activeCampaignEra.waves) && activeCampaignEra.waves.length > 0)
         ? activeCampaignEra.waves.length
         : 3;
@@ -1427,41 +1451,33 @@ function updateCampaignSmashHUD() {
         waveInd.textContent = `VAGUE ${currentCampaignWaveIdx + 1} / ${totalWaves}`;
     }
 
-    // Chronomètre d'objectif (Survie / Time Attack)
     const objTimerEl = document.getElementById('smashHudObjectiveTimer');
     if (objTimerEl) {
         if ((campaignWaveObjective === 'survive' || campaignWaveObjective === 'time_attack') && !isBossWave) {
             if (objTimerEl.classList) objTimerEl.classList.remove('hidden');
             const sec = Math.max(0, Math.ceil(campaignWaveTimer));
-            objTimerEl.textContent = campaignWaveObjective === 'survive' ? `⏱️ SURVIE : ${sec}s` : `⚡ CHRONO : ${sec}s`;
+            objTimerEl.textContent = campaignWaveObjective === 'survive' ? `SURVIE : ${sec}s` : `CHRONO : ${sec}s`;
         } else {
             if (objTimerEl.classList) objTimerEl.classList.add('hidden');
         }
     }
 
-    // Stocks
     const stockContainer = document.getElementById('smashHudStockIcons');
     if (stockContainer) {
-        let iconsHtml = '';
-        for (let i = 0; i < campaignPlayerStocks; i++) {
-            iconsHtml += '<span class="text-xl filter drop-shadow">🦖</span>';
-        }
-        stockContainer.innerHTML = iconsHtml || '<span class="text-xs text-red-500 font-bold uppercase">DERNIÈRE VIE !</span>';
+        stockContainer.innerHTML = renderCampaignStockIconsHtml(campaignPlayerStocks);
     }
 
-    // Score
     const scoreEl = document.getElementById('smashHudScoreVal');
     if (scoreEl) {
         scoreEl.textContent = campaignLevelScore.toLocaleString();
     }
 
-    // Barre de boss
     if (campaignBossFighter && !campaignBossFighter.isDead) {
         const fill = document.getElementById('bossBarFill');
         const text = document.getElementById('bossBarHpText');
         const pct = Math.max(0, Math.min(100, (campaignBossFighter.hp / Math.max(1, campaignBossFighter.maxHp)) * 100));
         if (fill) fill.style.width = `${pct}%`;
-        if (text) text.textContent = `${Math.max(0, Math.round(campaignBossFighter.hp))} / ${campaignBossFighter.maxHp} HP`;
+        if (text) text.textContent = `${Math.max(0, Math.round(campaignBossFighter.hp))} / ${campaignBossFighter.maxHp} PV`;
     }
 }
 
@@ -2039,37 +2055,37 @@ function showCampaignGameOverModal(era) {
     const totalWaves = (targetEra && Array.isArray(targetEra.waves) && targetEra.waves.length > 0) ? targetEra.waves.length : 3;
     const reachedWave = Math.min(totalWaves, (typeof currentCampaignWaveIdx === 'number' ? currentCampaignWaveIdx : 0) + 1);
     const scoreReached = typeof campaignLevelScore === 'number' ? campaignLevelScore : 0;
+    const titlePlaque = (typeof EF_UI !== 'undefined' && EF_UI.titlePlaqueHTML)
+        ? EF_UI.titlePlaqueHTML({ title: 'EXTINCTION !', subtitle: eraTitle, size: 'sm' })
+        : `<h2 class="font-cinzel font-black text-2xl text-red-400 uppercase tracking-widest">EXTINCTION !</h2><div class="font-chakra font-bold text-xs text-stone-300 uppercase mt-1">${eraTitle}</div>`;
+    const refreshIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.refresh : '';
+    const fighterIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.fighter : '';
+    const mapIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.map : '';
 
     const modalHtml = `
-        <div id="campaignGameOverModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 select-none animate-fade-in">
-            <div class="w-full max-w-lg bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-red-600/80 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(220,38,38,0.45)] flex flex-col items-center text-center relative overflow-hidden">
-                <span class="text-4xl filter drop-shadow">💀</span>
-                <h2 class="font-cinzel font-black text-2xl sm:text-3xl text-red-400 uppercase tracking-widest mt-1 drop-shadow">
-                    EXTINCTION !
-                </h2>
-                <div class="font-chakra font-bold text-xs sm:text-sm text-stone-300 tracking-wider uppercase mt-1">
-                    ${eraTitle}
-                </div>
-                <div class="w-full grid grid-cols-2 gap-3 mt-5 bg-stone-950/80 border border-stone-800 rounded-2xl p-3">
+        <div id="campaignGameOverModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 select-none">
+            <div class="w-full max-w-lg ef-slab-panel border-red-600/70 p-6 sm:p-7 flex flex-col items-center text-center relative overflow-hidden gap-4">
+                ${titlePlaque}
+                <div class="w-full grid grid-cols-2 gap-3 ef-stat-plaque p-3.5">
                     <div class="flex flex-col">
                         <span class="font-chakra text-[10px] text-stone-400 uppercase font-bold">Vague Atteinte</span>
                         <span class="font-cinzel text-lg font-black text-amber-300">${reachedWave} / ${totalWaves}</span>
                     </div>
-                    <div class="flex flex-col">
+                    <div class="flex flex-col border-l border-stone-700/80">
                         <span class="font-chakra text-[10px] text-stone-400 uppercase font-bold">Score Obtenu</span>
                         <span class="font-cinzel text-lg font-black text-stone-100">${scoreReached.toLocaleString()}</span>
                     </div>
                 </div>
-                <div class="w-full flex flex-col sm:flex-row gap-3 mt-6">
-                    <button id="btnCampaignGameOverRetry" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-cinzel font-black text-xs sm:text-sm uppercase tracking-wider border border-amber-200 cursor-pointer">
-                        🔄 RÉESSAYER L'ÈRE
+                <div class="w-full flex flex-col sm:flex-row gap-3">
+                    <button id="btnCampaignGameOverRetry" class="ef-btn-slab ef-btn-slab-cta flex-1">
+                        ${refreshIc} <span>RÉESSAYER L'ÈRE</span>
                     </button>
-                    <button id="btnCampaignGameOverChangeFighter" class="flex-1 py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 font-cinzel font-black text-xs sm:text-sm uppercase tracking-wider border border-amber-500/40 cursor-pointer">
-                        🦖 COMBATTANT
+                    <button id="btnCampaignGameOverChangeFighter" class="ef-btn-compact flex-1">
+                        ${fighterIc} <span>COMBATTANT</span>
                     </button>
                 </div>
-                <button id="btnCampaignGameOverMap" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-stone-950 hover:bg-stone-900 text-stone-300 font-chakra font-bold text-xs uppercase tracking-widest border border-stone-700 cursor-pointer">
-                    🗺️ RETOUR À LA CARTE DE CAMPAGNE
+                <button id="btnCampaignGameOverMap" class="ef-btn-compact w-full">
+                    ${mapIc} <span>RETOUR À LA CARTE DE CAMPAGNE</span>
                 </button>
             </div>
         </div>
@@ -2124,8 +2140,8 @@ function showEraVictoryRewardsModal(era, summary = null) {
     const r = era.reward;
     const isNewFighterUnlock = typeof UNLOCKABLE_FIGHTER_ERAS !== 'undefined' && UNLOCKABLE_FIGHTER_ERAS[r.fighterId] === era.id;
     const isNewArenaUnlock = typeof UNLOCKABLE_ARENA_ERAS !== 'undefined' && UNLOCKABLE_ARENA_ERAS[r.arenaId] === era.id;
-    const fighterBadge = isNewFighterUnlock ? '🦖 NOUVEAU COMBATTANT DÉBLOQUÉ' : '🏆 MAÎTRE DE L\'ÈRE';
-    const arenaBadge = isNewArenaUnlock ? '🌋 NOUVELLE ARÈNE DÉBLOQUÉE' : '🗺️ THÉÂTRE DE VICTOIRE';
+    const fighterBadge = isNewFighterUnlock ? 'NOUVEAU COMBATTANT DÉBLOQUÉ' : "MAÎTRE DE L'ÈRE";
+    const arenaBadge = isNewArenaUnlock ? 'NOUVELLE ARÈNE DÉBLOQUÉE' : 'THÉÂTRE DE VICTOIRE';
     const earnedStars = summary && typeof summary.stars === 'number'
         ? summary.stars
         : (typeof getEraStars === 'function' ? Math.max(1, getEraStars(era.id)) : 3);
@@ -2135,74 +2151,69 @@ function showEraVictoryRewardsModal(era, summary = null) {
     const stocksLeft = summary && typeof summary.stocks === 'number'
         ? summary.stocks
         : (typeof campaignPlayerStocks === 'number' ? campaignPlayerStocks : 3);
-    const starsDisplay = '⭐'.repeat(earnedStars) + '☆'.repeat(Math.max(0, 3 - earnedStars));
+    const starsDisplay = '★'.repeat(earnedStars) + '☆'.repeat(Math.max(0, 3 - earnedStars));
     const nextEra = (typeof CAMPAIGN_ERAS !== 'undefined' && Array.isArray(CAMPAIGN_ERAS))
         ? CAMPAIGN_ERAS.find(e => e.id === era.id + 1)
         : null;
     const canLaunchNext = !!(nextEra && (typeof isEraUnlocked !== 'function' || isEraUnlocked(nextEra.id)));
 
+    const titlePlaque = (typeof EF_UI !== 'undefined' && EF_UI.titlePlaqueHTML)
+        ? EF_UI.titlePlaqueHTML({ title: 'ÈRE CONQUISE !', subtitle: `${era.name} • ${era.subtitle}`, size: 'md' })
+        : `<h2 class="font-cinzel font-black text-2xl sm:text-3xl text-amber-200 uppercase">ÈRE CONQUISE !</h2><div class="font-chakra font-bold text-xs text-amber-400 uppercase mt-1">${era.name} • ${era.subtitle}</div>`;
+    const swordsIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.swords : '';
+    const mapIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.map : '';
+
     const modalHtml = `
-        <div id="eraVictoryModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 select-none animate-fade-in">
-            <div class="w-full max-w-2xl bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-amber-500 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(245,158,11,0.5)] flex flex-col items-center text-center relative overflow-hidden">
-                <!-- Golden Sunburst rays -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.18)_0%,transparent_70%)] pointer-events-none"></div>
+        <div id="eraVictoryModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 select-none">
+            <div class="w-full max-w-2xl ef-slab-panel border-amber-500/70 p-6 sm:p-7 flex flex-col items-center text-center relative overflow-hidden gap-4">
+                ${titlePlaque}
 
-                <span class="text-3xl sm:text-4xl filter drop-shadow">👑</span>
-                <h2 class="font-cinzel font-black text-2xl sm:text-4xl text-amber-200 uppercase tracking-widest mt-1 drop-shadow">
-                    ÈRE CONQUISE !
-                </h2>
-                <div class="font-chakra font-bold text-xs sm:text-sm text-amber-400 tracking-wider uppercase mt-1">
-                    ${era.name} • ${era.subtitle}
-                </div>
-
-                <!-- Performance Bar (Stars / Score / Stocks) -->
-                <div class="w-full grid grid-cols-3 gap-2 mt-4 bg-stone-950/85 border border-amber-500/40 rounded-2xl p-3">
+                <!-- Barre de performance -->
+                <div class="w-full grid grid-cols-3 gap-2 ef-stat-plaque p-3">
                     <div class="flex flex-col items-center">
                         <span class="font-chakra text-[10px] text-stone-400 uppercase font-bold">Évaluation</span>
-                        <span class="text-lg sm:text-xl tracking-widest mt-0.5">${starsDisplay}</span>
+                        <span class="text-lg sm:text-xl text-amber-300 tracking-widest mt-0.5">${starsDisplay}</span>
                     </div>
-                    <div class="flex flex-col items-center border-x border-stone-800">
+                    <div class="flex flex-col items-center border-x border-stone-700/80">
                         <span class="font-chakra text-[10px] text-stone-400 uppercase font-bold">Score Final</span>
-                        <span class="font-cinzel text-base sm:text-lg font-black text-amber-300 mt-0.5">${finalScore.toLocaleString()}</span>
+                        <span class="font-cinzel text-base sm:text-lg font-black text-amber-200 mt-0.5">${finalScore.toLocaleString()}</span>
                     </div>
                     <div class="flex flex-col items-center">
                         <span class="font-chakra text-[10px] text-stone-400 uppercase font-bold">Vies Restantes</span>
-                        <span class="font-cinzel text-base sm:text-lg font-black text-emerald-300 mt-0.5">${stocksLeft} / 3 🦖</span>
+                        <span class="font-cinzel text-base sm:text-lg font-black text-emerald-300 mt-0.5">${stocksLeft} / 3</span>
                     </div>
                 </div>
 
-                <!-- Rewards Grid (Character & Arena) -->
-                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-                    <!-- Reward 1: Unlocked Fighter -->
-                    <div class="flex flex-col items-center bg-stone-900/90 border border-amber-500/60 rounded-2xl p-4 shadow-lg">
-                        <span class="font-chakra font-black text-[11px] text-amber-400 uppercase tracking-widest mb-2">${fighterBadge}</span>
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-md bg-stone-950 mb-2">
+                <!-- Récompenses (Combattant & Arène) -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="ef-stat-plaque flex flex-col items-center p-4">
+                        <span class="font-chakra font-bold text-[11px] text-amber-400 uppercase tracking-widest mb-2">${fighterBadge}</span>
+                        <div class="w-22 h-22 rounded-xl overflow-hidden border-2 border-amber-400/80 shadow-md bg-stone-950 mb-2">
                             <img src="${r.fighterPortrait}" alt="${r.fighterName}" class="w-full h-full object-cover">
                         </div>
-                        <span class="font-cinzel font-black text-base text-amber-100 uppercase">${r.fighterName}</span>
+                        <span class="font-cinzel font-black text-sm text-amber-100 uppercase">${r.fighterName}</span>
                         <span class="font-chakra text-xs text-stone-300 font-bold mt-0.5">${r.fighterRole}</span>
                         ${r.extraFighterName ? `<span class="font-chakra text-[11px] text-amber-300 font-bold mt-1">+ Demi-Boss débloqué : ${r.extraFighterName}</span>` : ''}
                     </div>
 
-                    <!-- Reward 2: Unlocked Arena -->
-                    <div class="flex flex-col items-center bg-stone-900/90 border border-amber-500/60 rounded-2xl p-4 shadow-lg">
-                        <span class="font-chakra font-black text-[11px] text-amber-400 uppercase tracking-widest mb-2">${arenaBadge}</span>
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-md bg-stone-950 mb-2 flex items-center justify-center">
+                    <div class="ef-stat-plaque flex flex-col items-center p-4">
+                        <span class="font-chakra font-bold text-[11px] text-amber-400 uppercase tracking-widest mb-2">${arenaBadge}</span>
+                        <div class="w-22 h-22 rounded-xl overflow-hidden border-2 border-amber-400/80 shadow-md bg-stone-950 mb-2 flex items-center justify-center">
                             <img src="${era.logo}" alt="${r.arenaName}" class="w-16 h-16 object-contain filter contrast-125">
                         </div>
-                        <span class="font-cinzel font-black text-base text-amber-100 uppercase">${r.arenaName}</span>
+                        <span class="font-cinzel font-black text-sm text-amber-100 uppercase">${r.arenaName}</span>
                         <span class="font-chakra text-xs text-stone-300 font-bold mt-0.5 leading-snug">${r.arenaDesc}</span>
                     </div>
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="mt-6 flex flex-col sm:flex-row gap-3 w-full justify-center">
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full justify-center">
                     ${canLaunchNext ? `
-                    <button id="btnEraVictoryNext" class="py-3 px-6 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-400 text-stone-950 font-cinzel font-black text-sm uppercase tracking-wider border border-emerald-200 shadow-2xl cursor-pointer">
-                        ⚔️ ÈRE SUIVANTE (${nextEra.shortLabel || nextEra.name}) ➔
+                    <button id="btnEraVictoryNext" class="ef-btn-slab ef-btn-slab-cta flex-1">
+                        ${swordsIc} <span>ÈRE SUIVANTE (${nextEra.shortLabel || nextEra.name})</span>
                     </button>` : ''}
-                    <button id="btnEraVictoryContinue" class="py-3 px-8 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-cinzel font-black text-sm uppercase tracking-widest border border-amber-200 shadow-2xl cursor-pointer">
-                        CONTINUER SUR LA CARTE DE CAMPAGNE ➔
+                    <button id="btnEraVictoryContinue" class="${canLaunchNext ? 'ef-btn-compact px-6' : 'ef-btn-slab ef-btn-slab-cta px-8'}">
+                        ${mapIc} <span>CARTE DE CAMPAGNE</span>
                     </button>
                 </div>
             </div>

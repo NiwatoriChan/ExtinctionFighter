@@ -1,16 +1,9 @@
 /* ============================================================================
- * MENU : FENÊTRE DES PARAMÈTRES (OPTIONS) — PREHISTORIC OVERHAUL
- * Exact visual match with reference mockup:
- * - OPTIONS carved plaque header with glowing ember runes and hanging vines
- * - 4 Stone Tabs (AUDIO, VIDEO, GAMEPLAY, CONTROLS) with fiery active tab
- * - Stone Monolith Slab with beveled edges and creeping vines
- * - Prehistoric bone sliders with glowing raptor skull and bone knuckle thumbs
- * - Wooden / stone Fullscreen-Windowed toggle switch with glowing indicator
- * - Prehistoric bone capsule ON / OFF switches with fiery embossed state
- * - Volcanic floating embers canvas, controller prompts, and version tag
+ * MENU : FENÊTRE DES PARAMÈTRES (OPTIONS — EXTINCTION FIGHTER 3D)
+ * Visual Language #1 : Plaque titre sculptée, onglets pierre & feu,
+ * dalle monolithe responsive, curseurs en os, capsules ON/OFF, zéro doublon.
  * ============================================================================ */
 
-// 1. ÉTATS RÉACTIFS (SIGNALS)
 const settingsOpenSignal = UIKit.signal(false);
 const settingsActiveTabSignal = UIKit.signal('gameplay');
 const settingsGraphicsSignal = UIKit.signal(typeof graphicsQuality !== 'undefined' ? graphicsQuality : 'high');
@@ -34,10 +27,10 @@ const settingsAutoBlockSignal = UIKit.signal(false);
 const settingsStickDeadzoneSignal = UIKit.signal(15);
 const settingsStickSensSignal = UIKit.signal(75);
 const settingsAiDiffSignal = UIKit.signal(typeof aiDifficulty !== 'undefined' ? aiDifficulty : 'normal');
+const settingsTouchControlsSignal = UIKit.signal('auto');
+const settingsAiTelemetrySignal = UIKit.signal(false);
 
 let settingsFocusedRow = 0;
-let settingsEmbersRunning = false;
-let settingsEmbersAnimId = null;
 
 const SETTINGS_SLIDERS = {
     masterVol: { signal: settingsMasterVolSignal, key: 'ek3d_master_volume', defaultVal: 80 },
@@ -59,7 +52,8 @@ const SETTINGS_TOGGLES = {
     bloom: { signal: settingsBloomSignal, key: 'ek3d_bloom_glow', defaultVal: true },
     embersFx: { signal: settingsEmbersFxSignal, key: 'ek3d_volcanic_embers', defaultVal: true },
     rumble: { signal: settingsRumbleSignal, key: 'ek3d_controller_rumble', defaultVal: true },
-    autoBlock: { signal: settingsAutoBlockSignal, key: 'ek3d_auto_block', defaultVal: false }
+    autoBlock: { signal: settingsAutoBlockSignal, key: 'ek3d_auto_block', defaultVal: false },
+    aiTelemetryHud: { signal: settingsAiTelemetrySignal, key: 'ek3d_ai_telemetry_hud', defaultVal: false }
 };
 
 function applySettingValue(id, val, persist = true) {
@@ -139,17 +133,37 @@ function applySettingValue(id, val, persist = true) {
             }
             if (!boolVal && typeof stopMainMenuEmberCanvas === 'function') stopMainMenuEmberCanvas();
             if (!boolVal && typeof stopSelectScreenEmberCanvas === 'function') stopSelectScreenEmberCanvas();
+            if (!boolVal && typeof stopArenaEmberCanvas === 'function') stopArenaEmberCanvas();
+            if (!boolVal && typeof stopCampaignEmberCanvas === 'function') stopCampaignEmberCanvas();
         } else if (id === 'rumble') {
             window.controllerRumbleEnabled = boolVal;
         } else if (id === 'autoBlock') {
             window.autoBlockEnabled = boolVal;
+        } else if (id === 'aiTelemetryHud') {
+            window.aiTelemetryHudEnabled = boolVal;
+            if (typeof EF_UI !== 'undefined' && EF_UI.applyAiTelemetryVisibility) {
+                EF_UI.applyAiTelemetryVisibility();
+            }
         }
         return boolVal;
     }
     return val;
 }
 
-// Initialisation depuis localStorage si disponible
+function applyTouchControlsMode(mode, persist = true) {
+    const valid = (mode === 'on' || mode === 'off' || mode === 'auto') ? mode : 'auto';
+    settingsTouchControlsSignal.value = valid;
+    if (typeof window !== 'undefined') window.touchControlsMode = valid;
+    if (persist) {
+        try { localStorage.setItem('ek3d_touch_controls', valid); } catch (_) {}
+    }
+    if (typeof EF_UI !== 'undefined' && EF_UI.applyTouchControlsVisibility) {
+        EF_UI.applyTouchControlsVisibility();
+    }
+    return valid;
+}
+
+// Initialisation depuis localStorage
 try {
     Object.keys(SETTINGS_SLIDERS).forEach(id => {
         const saved = localStorage.getItem(SETTINGS_SLIDERS[id].key);
@@ -180,9 +194,10 @@ try {
     if (savedMode === 'fullscreen' || savedMode === 'windowed') {
         settingsDisplayModeSignal.value = savedMode;
     }
+    const savedTouch = localStorage.getItem('ek3d_touch_controls');
+    applyTouchControlsMode(savedTouch || 'auto', false);
 } catch (_) {}
 
-// Tabs definitions
 const SETTINGS_TABS = [
     { key: 'audio', label: 'AUDIO' },
     { key: 'video', label: 'VIDÉO' },
@@ -190,7 +205,6 @@ const SETTINGS_TABS = [
     { key: 'controls', label: 'CONTRÔLES' }
 ];
 
-// Helper: Création du slider en os
 function createBoneSliderHTML(id, signalValue, thumbType = 'claw') {
     const pct = Math.max(0, Math.min(100, Number(signalValue) || 0));
     const thumbClass = thumbType === 'claw' ? 'bone-slider-thumb-claw' : 'bone-slider-thumb-bone';
@@ -207,7 +221,6 @@ function createBoneSliderHTML(id, signalValue, thumbType = 'claw') {
     `;
 }
 
-// Helper: Création du toggle ON / OFF
 function createOnOffToggleHTML(id, isChecked) {
     const onActive = isChecked ? 'active' : 'inactive';
     const offActive = !isChecked ? 'active' : 'inactive';
@@ -221,7 +234,6 @@ function createOnOffToggleHTML(id, isChecked) {
     `;
 }
 
-// Helper: Création du toggle Mode d'affichage
 function createDisplayModeToggleHTML(mode) {
     const isFs = mode === 'fullscreen';
     const fsActive = isFs ? 'active' : '';
@@ -242,7 +254,6 @@ function createDisplayModeToggleHTML(mode) {
     `;
 }
 
-// Helper: Création d'une ligne avec mise en surbrillance de focus
 function createSettingsRowHTML(idx, label, controlHTML) {
     const focusClass = idx === settingsFocusedRow ? ' active-focus' : '';
     return `
@@ -253,27 +264,16 @@ function createSettingsRowHTML(idx, label, controlHTML) {
     `;
 }
 
-// Rendu des lignes de paramètres selon l'onglet actif
+// 4 onglets distincts sans paramètres dupliqués
 function renderSettingsRowsHTML(tab) {
-    if (tab === 'gameplay') {
-        return [
-            createSettingsRowHTML(0, 'VOLUME PRINCIPAL', createBoneSliderHTML('masterVol', settingsMasterVolSignal.value, 'claw')),
-            createSettingsRowHTML(1, 'VOLUME EFFETS SFX', createBoneSliderHTML('sfxVol', settingsSfxVolSignal.value, 'claw')),
-            createSettingsRowHTML(2, 'MODE AFFICHAGE', createDisplayModeToggleHTML(settingsDisplayModeSignal.value)),
-            createSettingsRowHTML(3, 'GORE & SANG', createOnOffToggleHTML('goreBlood', settingsGoreBloodSignal.value)),
-            createSettingsRowHTML(4, 'SOUS-TITRES', createOnOffToggleHTML('subtitles', settingsSubtitlesSignal.value)),
-            createSettingsRowHTML(5, 'SECOUSSES ÉCRAN', createBoneSliderHTML('screenShake', settingsScreenShakeSignal.value, 'bone'))
-        ].join('');
-    }
-
     if (tab === 'audio') {
         return [
             createSettingsRowHTML(0, 'VOLUME PRINCIPAL', createBoneSliderHTML('masterVol', settingsMasterVolSignal.value, 'claw')),
             createSettingsRowHTML(1, 'VOLUME EFFETS SFX', createBoneSliderHTML('sfxVol', settingsSfxVolSignal.value, 'claw')),
             createSettingsRowHTML(2, 'VOLUME MUSIQUE', createBoneSliderHTML('musicVol', settingsMusicVolSignal.value, 'claw')),
-            createSettingsRowHTML(3, 'EFFETS SONORES', createOnOffToggleHTML('soundEnabled', settingsSoundSignal.value)),
-            createSettingsRowHTML(4, 'CRAQUEMENTS D\'OS', createOnOffToggleHTML('boneCrunch', settingsBoneCrunchSignal.value)),
-            createSettingsRowHTML(5, 'INTENSITÉ RUGIS', createBoneSliderHTML('roarVol', settingsRoarVolSignal.value, 'bone'))
+            createSettingsRowHTML(3, 'INTENSITÉ RUGIS', createBoneSliderHTML('roarVol', settingsRoarVolSignal.value, 'bone')),
+            createSettingsRowHTML(4, "CRAQUEMENTS D'OS", createOnOffToggleHTML('boneCrunch', settingsBoneCrunchSignal.value)),
+            createSettingsRowHTML(5, 'AUDIO ACTIVÉ', createOnOffToggleHTML('soundEnabled', settingsSoundSignal.value))
         ].join('');
     }
 
@@ -299,7 +299,7 @@ function renderSettingsRowsHTML(tab) {
         ].join('');
     }
 
-    if (tab === 'controls') {
+    if (tab === 'gameplay') {
         const ai = settingsAiDiffSignal.value === 'brutal' ? 'very_hard' : settingsAiDiffSignal.value;
         const aiControl = `
             <div class="settings-control-area">
@@ -311,77 +311,115 @@ function renderSettingsRowsHTML(tab) {
                 </div>
             </div>
         `;
+        const tc = settingsTouchControlsSignal.value || 'auto';
+        const touchControl = `
+            <div class="settings-control-area">
+                <div class="gfx-segmented-picker" id="touchControlsPicker">
+                    <button type="button" class="gfx-segment-btn ${tc === 'auto' ? 'active' : ''}" data-touch="auto">AUTO</button>
+                    <button type="button" class="gfx-segment-btn ${tc === 'on' ? 'active' : ''}" data-touch="on">OUI</button>
+                    <button type="button" class="gfx-segment-btn ${tc === 'off' ? 'active' : ''}" data-touch="off">NON</button>
+                </div>
+            </div>
+        `;
         return [
             createSettingsRowHTML(0, 'DIFFICULTÉ IA', aiControl),
+            createSettingsRowHTML(1, 'GORE & SANG', createOnOffToggleHTML('goreBlood', settingsGoreBloodSignal.value)),
+            createSettingsRowHTML(2, 'SECOUSSES ÉCRAN', createBoneSliderHTML('screenShake', settingsScreenShakeSignal.value, 'bone')),
+            createSettingsRowHTML(3, 'SOUS-TITRES', createOnOffToggleHTML('subtitles', settingsSubtitlesSignal.value)),
+            createSettingsRowHTML(4, 'CONTRÔLES TACTILES', touchControl),
+            createSettingsRowHTML(5, 'TÉLÉMÉTRIE IA', createOnOffToggleHTML('aiTelemetryHud', settingsAiTelemetrySignal.value))
+        ].join('');
+    }
+
+    if (tab === 'controls') {
+        const bookIc = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.book : '';
+        const grimoireBtnHTML = `
+            <div class="settings-control-area">
+                <button type="button" id="btnSettingsOpenMoves" class="ef-btn-compact settings-action-btn w-full justify-center text-amber-200">
+                    ${bookIc} <span>OUVRIR LE GRIMOIRE DES COUPS & TOUCHES</span>
+                </button>
+            </div>
+        `;
+        return [
+            createSettingsRowHTML(0, 'GARDE AUTO (J1)', createOnOffToggleHTML('autoBlock', settingsAutoBlockSignal.value)),
             createSettingsRowHTML(1, 'VIBRATIONS MANETTE', createOnOffToggleHTML('rumble', settingsRumbleSignal.value)),
-            createSettingsRowHTML(2, 'SOUS-TITRES', createOnOffToggleHTML('subtitles', settingsSubtitlesSignal.value)),
-            createSettingsRowHTML(3, 'GARDE AUTO (P1)', createOnOffToggleHTML('autoBlock', settingsAutoBlockSignal.value)),
-            createSettingsRowHTML(4, 'ZONE MORTE STICK', createBoneSliderHTML('stickDeadzone', settingsStickDeadzoneSignal.value, 'bone')),
-            createSettingsRowHTML(5, 'SENSIBILITÉ STICK', createBoneSliderHTML('stickSens', settingsStickSensSignal.value, 'claw'))
+            createSettingsRowHTML(2, 'ZONE MORTE STICK', createBoneSliderHTML('stickDeadzone', settingsStickDeadzoneSignal.value, 'bone')),
+            createSettingsRowHTML(3, 'SENSIBILITÉ STICK', createBoneSliderHTML('stickSens', settingsStickSensSignal.value, 'claw')),
+            createSettingsRowHTML(4, 'LISTE DES COUPS', grimoireBtnHTML)
         ].join('');
     }
 
     return '';
 }
 
-// 2. ROOT MODAL UIKIT COMPONENT
+function buildSettingsFooterPromptsHTML() {
+    if (typeof EF_UI !== 'undefined' && EF_UI.promptBadgeHTML) {
+        return [
+            EF_UI.promptBadgeHTML('[A]', 'ENTRÉE', 'MODIFIER', 'text-amber-200', { id: 'btnPromptSelect', clickable: true, gpBadgeClass: 'ef-key-gp ef-key-confirm', kbBadgeClass: 'ef-key-kb ef-key-confirm' }),
+            '<span class="text-stone-600">|</span>',
+            EF_UI.promptBadgeHTML('[B]', 'ÉCHAP', 'RETOUR', 'text-red-300', { id: 'btnPromptBack', clickable: true, gpBadgeClass: 'ef-key-gp ef-key-back', kbBadgeClass: 'ef-key-kb ef-key-back' }),
+            '<span class="text-stone-600">|</span>',
+            EF_UI.promptBadgeHTML('[X]', 'X', 'RÉINITIALISER', 'text-sky-300', { id: 'btnPromptReset', clickable: true, gpBadgeClass: 'ef-key-gp ef-key-alt', kbBadgeClass: 'ef-key-kb ef-key-alt' })
+        ].join('');
+    }
+    return `
+        <span id="btnPromptSelect" class="ef-prompt-clickable text-amber-200">ENTRÉE : MODIFIER</span>
+        <span class="text-stone-600">|</span>
+        <span id="btnPromptBack" class="ef-prompt-clickable text-red-300">ÉCHAP : RETOUR</span>
+        <span class="text-stone-600">|</span>
+        <span id="btnPromptReset" class="ef-prompt-clickable text-sky-300">X : RÉINITIALISER</span>
+    `;
+}
+
+const settingsTitleHTML = (typeof EF_UI !== 'undefined' && EF_UI.titlePlaqueHTML)
+    ? EF_UI.titlePlaqueHTML({ tag: 'h2', title: 'OPTIONS', subtitle: 'PARAMÈTRES DU JEU', size: 'md' })
+    : '<h2 class="font-cinzel text-2xl font-black text-amber-200 uppercase">OPTIONS</h2>';
+
+const settingsCloseIconHTML = (typeof EF_UI !== 'undefined' && EF_UI.ICONS) ? EF_UI.ICONS.close : '✕';
+
 const settingsModalRoot = new UIKit.Dialog({
     id: 'settingsModal',
     open: settingsOpenSignal,
     className: 'hidden fixed inset-0 z-50 select-none overflow-hidden',
     innerHTML: `
         <div class="settings-stage-overlay">
-            <!-- Dynamic Interactive Canvas for Floating Volcanic Embers -->
             <div id="settingsCanvasContainer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
                 <canvas id="settingsCanvas" class="w-full h-full"></canvas>
             </div>
 
-            <!-- 16:9 Stage Canvas Wrapper Matching Mockup -->
             <div class="settings-stage-wrapper">
-                <!-- TOP HEADER: THE MAJESTIC CARVED 'OPTIONS' PLAQUE -->
                 <header class="settings-header-box">
-                    <img src="assets/ui/options_title_plaque.png" alt="OPTIONS" class="options-title-img">
+                    ${settingsTitleHTML}
+                    <button type="button" id="btnSettingsCloseIcon" class="settings-close-btn" title="Fermer (Échap)">${settingsCloseIconHTML}</button>
                 </header>
 
-                <!-- TABS BAR (DIRECTLY ON TOP OF STONE SLAB) -->
-                <nav class="settings-tabs-row" id="settingsTabsBar">
-                    ${SETTINGS_TABS.map(t => `
-                        <button type="button" 
-                                class="settings-tab-btn ${t.key === settingsActiveTabSignal.value ? 'active' : ''}" 
-                                data-tab="${t.key}">
-                            ${t.label}
-                        </button>
-                    `).join('')}
-                </nav>
+                <div class="settings-main-body">
+                    <nav class="settings-tabs-row" id="settingsTabsBar">
+                        ${SETTINGS_TABS.map(t => `
+                            <button type="button"
+                                    class="settings-tab-btn ${t.key === settingsActiveTabSignal.value ? 'active' : ''}"
+                                    data-tab="${t.key}">
+                                ${t.label}
+                            </button>
+                        `).join('')}
+                    </nav>
 
-                <!-- MONOLITH STONE SLAB CONTAINER -->
-                <section class="settings-stone-slab-panel" id="settingsStoneSlab">
-                    <div class="settings-rows-container" id="settingsRowsContainer">
-                        ${renderSettingsRowsHTML(settingsActiveTabSignal.value)}
-                    </div>
-                </section>
+                    <section class="settings-stone-slab-panel" id="settingsStoneSlab">
+                        <div class="settings-rows-container" id="settingsRowsContainer">
+                            ${renderSettingsRowsHTML(settingsActiveTabSignal.value)}
+                        </div>
+                    </section>
+                </div>
 
-                <!-- FOOTER NAVIGATION BAR WITH GLYPHS -->
                 <footer class="settings-footer-row">
                     <div class="settings-prompt-text">
-                        <span class="settings-btn-prompt" id="btnPromptSelect">
-                            APPUYEZ <span class="glyph-badge glyph-badge-a">[A]</span> VALIDER
-                        </span>
-                        <span>|</span>
-                        <span class="settings-btn-prompt" id="btnPromptBack">
-                            <span class="glyph-badge glyph-badge-b">[B]</span> RETOUR
-                        </span>
-                        <span>|</span>
-                        <span class="settings-btn-prompt" id="btnPromptReset">
-                            <span class="glyph-badge glyph-badge-x">[X]</span> RÉINITIALISER
-                        </span>
+                        ${buildSettingsFooterPromptsHTML()}
                     </div>
+                    <span class="settings-version-tag">${typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : 'v0.5.0'}</span>
                 </footer>
-
-                <span class="settings-version-tag">${typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : 'v0.4.0.1'}</span>
             </div>
 
-            <!-- Compatibility elements for old callers/scripts -->
+            <!-- Éléments de compatibilité cachés -->
             <button id="btnCloseSettings" class="hidden" aria-hidden="true"></button>
             <button id="btnSaveSettingsClose" class="hidden" aria-hidden="true"></button>
             <button id="btnToggleFullscreen" class="hidden" aria-hidden="true"></button>
@@ -397,10 +435,32 @@ const settingsModalRoot = new UIKit.Dialog({
     `
 });
 
-// Monter la modale dans le DOM
 settingsModalRoot.mount(document.getElementById('appMain'), 'afterend');
 
-// 3. FONCTIONS PRINCIPALES D'OUVERTURE / FERMETURE / MISES À JOUR
+const settingsEmberCtrl = (typeof EF_UI !== 'undefined' && EF_UI.createEmberController)
+    ? EF_UI.createEmberController('settingsCanvas', {
+        containerId: 'settingsCanvasContainer',
+        count: 32,
+        isVisibleFn: () => Boolean(settingsOpenSignal.value)
+    })
+    : { start() {}, stop() {} };
+
+function startSettingsEmbers() {
+    if (!settingsEmbersFxSignal.value) {
+        clearAndStopSettingsEmbers();
+        return;
+    }
+    settingsEmberCtrl.start();
+}
+
+function stopSettingsEmbers() {
+    settingsEmberCtrl.stop();
+}
+
+function clearAndStopSettingsEmbers() {
+    settingsEmberCtrl.stop();
+}
+
 function openSettingsModal() {
     if (typeof sfx !== 'undefined') {
         settingsSoundSignal.value = Boolean(sfx.enabled);
@@ -410,7 +470,6 @@ function openSettingsModal() {
     const modal = document.getElementById('settingsModal');
     if (modal) modal.classList.remove('hidden');
 
-    // Masquer le menu principal si ouvert pour éviter tout saignement
     const mm = document.getElementById('mainMenu');
     if (mm) mm.style.display = 'none';
     if (typeof mainMenuVisibleSignal !== 'undefined') {
@@ -438,7 +497,6 @@ function closeSettingsModal() {
         mm.style.display = '';
     }
 
-    // Si le combat est en pause, rouvrir le menu pause
     if (typeof isMatchPaused !== 'undefined' && isMatchPaused) {
         const pauseModal = document.getElementById('pauseModal');
         if (pauseModal) {
@@ -471,7 +529,6 @@ function updateSettingsUI() {
         updateSettingsRowFocus();
     }
 
-    // Mettre à jour l'état visuel des onglets
     document.querySelectorAll('.settings-tab-btn').forEach(btn => {
         const tab = btn.dataset.tab;
         btn.classList.toggle('active', tab === settingsActiveTabSignal.value);
@@ -484,7 +541,6 @@ function updateSettingsUI() {
     if (curGfxLabel) curGfxLabel.textContent = settingsGraphicsSignal.value.toUpperCase();
 }
 
-// 4. RÉINITIALISATION AUX VALEURS PAR DÉFAUT
 function resetSettingsToDefaults() {
     if (typeof sfx !== 'undefined' && typeof sfx.playResetSound === 'function') {
         sfx.playResetSound();
@@ -502,6 +558,7 @@ function resetSettingsToDefaults() {
     settingsDisplayModeSignal.value = 'fullscreen';
     settingsGraphicsSignal.value = 'high';
     settingsAiDiffSignal.value = 'normal';
+    applyTouchControlsMode('auto', true);
 
     if (typeof applyGraphicsSettings === 'function') applyGraphicsSettings('high');
     if (typeof graphicsQuality !== 'undefined') graphicsQuality = 'high';
@@ -575,12 +632,16 @@ function activateFocusedSettingRow(delta = 0) {
         const curIdx = Math.max(0, pickerBtns.findIndex(b => b.classList.contains('active')));
         const nextIdx = (curIdx + (delta < 0 ? -1 + pickerBtns.length : 1)) % pickerBtns.length;
         pickerBtns[nextIdx].click();
+        return;
+    }
+
+    const actionBtn = row.querySelector('.settings-action-btn');
+    if (actionBtn) {
+        actionBtn.click();
     }
 }
 
-// 5. ATTACHEMENT DES CONTRÔLES INTERACTIFS
 function bindSettingsControls() {
-    // 5a. Tabs clicks
     document.querySelectorAll('.settings-tab-btn').forEach(btn => {
         btn.onclick = () => {
             const tab = btn.dataset.tab;
@@ -597,7 +658,6 @@ function bindSettingsControls() {
         };
     });
 
-    // Focus tracking on row hover/click
     document.querySelectorAll('#settingsRowsContainer .settings-row').forEach((row, idx) => {
         row.onmouseenter = () => {
             if (settingsFocusedRow !== idx) {
@@ -607,7 +667,6 @@ function bindSettingsControls() {
         };
     });
 
-    // 5b. Bone Sliders (Master, SFX, Shake, Music, Roar, Scale, Deadzone, Sens)
     document.querySelectorAll('.bone-slider-wrapper').forEach(slider => {
         const id = slider.dataset.sliderId;
 
@@ -651,7 +710,6 @@ function bindSettingsControls() {
         };
     });
 
-    // 5c. Display Mode Toggle (Fullscreen / Windowed)
     const toggleFs = document.getElementById('toggleDisplayModeBar');
     if (toggleFs) {
         toggleFs.onclick = () => {
@@ -663,7 +721,6 @@ function bindSettingsControls() {
         };
     }
 
-    // 5d. ON / OFF Capsules
     document.querySelectorAll('.toggle-onoff-capsule').forEach(capsule => {
         const id = capsule.dataset.toggleId;
         capsule.onclick = (e) => {
@@ -689,7 +746,6 @@ function bindSettingsControls() {
         };
     });
 
-    // 5e. GFX Pickers (Video tab)
     document.querySelectorAll('.gfx-segment-btn[data-gfx]').forEach(btn => {
         btn.onclick = () => {
             const row = btn.closest('.settings-row');
@@ -706,7 +762,6 @@ function bindSettingsControls() {
         };
     });
 
-    // 5f. AI Pickers (Controls tab)
     document.querySelectorAll('.gfx-segment-btn[data-ai]').forEach(btn => {
         btn.onclick = () => {
             const row = btn.closest('.settings-row');
@@ -722,7 +777,35 @@ function bindSettingsControls() {
         };
     });
 
-    // 5g. Prompt buttons in Footer
+    document.querySelectorAll('.gfx-segment-btn[data-touch]').forEach(btn => {
+        btn.onclick = () => {
+            const row = btn.closest('.settings-row');
+            if (row && row.dataset.rowIdx !== undefined) {
+                settingsFocusedRow = parseInt(row.dataset.rowIdx, 10);
+            }
+            const tc = btn.dataset.touch;
+            if (typeof sfx !== 'undefined') sfx.playHit(false);
+            applyTouchControlsMode(tc, true);
+            updateSettingsUI();
+        };
+    });
+
+    const openMovesBtn = document.getElementById('btnSettingsOpenMoves');
+    if (openMovesBtn) {
+        openMovesBtn.onclick = () => {
+            if (typeof sfx !== 'undefined') sfx.playHit(false);
+            if (typeof openMovesModal === 'function') openMovesModal();
+        };
+    }
+
+    const closeIcon = document.getElementById('btnSettingsCloseIcon');
+    if (closeIcon) {
+        closeIcon.onclick = () => {
+            if (typeof sfx !== 'undefined') sfx.playHit(false);
+            closeSettingsModal();
+        };
+    }
+
     const promptBack = document.getElementById('btnPromptBack');
     if (promptBack) {
         promptBack.onclick = () => {
@@ -747,110 +830,7 @@ function bindSettingsControls() {
     }
 }
 
-// 6. VOLCANIC FLOATING EMBERS CANVAS ANIMATION
-function startSettingsEmbers() {
-    if (!settingsEmbersFxSignal.value || settingsEmbersRunning) return;
-    const canvas = document.getElementById('settingsCanvas');
-    if (!canvas) return;
-
-    settingsEmbersRunning = true;
-    const ctx = canvas.getContext('2d');
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const onResize = () => {
-        if (!settingsEmbersRunning) return;
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', onResize);
-
-    const PARTICLE_COUNT = 36;
-    const particles = [];
-    const colors = [
-        'rgba(255, 69, 0, ',    // Red-orange
-        'rgba(255, 140, 0, ',   // Dark orange
-        'rgba(255, 185, 15, ',  // Golden amber
-        'rgba(255, 215, 0, ',   // Gold
-        'rgba(255, 248, 220, '  // Hot ember white-gold
-    ];
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            radius: Math.random() * 2.5 + 1.0,
-            baseSpeedY: Math.random() * 0.8 + 0.35,
-            speedX: (Math.random() - 0.45) * 0.7,
-            colorPrefix: colors[Math.floor(Math.random() * colors.length)],
-            alpha: Math.random() * 0.8 + 0.2,
-            fadeSpeed: Math.random() * 0.015 + 0.005,
-            fadingIn: Math.random() > 0.5,
-            wiggleAmp: Math.random() * 1.5 + 0.5,
-            wiggleSpeed: Math.random() * 0.03 + 0.01,
-            seed: Math.random() * 100
-        });
-    }
-
-    function renderEmbers(time) {
-        if (!settingsEmbersRunning) return;
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.y -= p.baseSpeedY;
-            p.x += p.speedX + Math.sin(time * p.wiggleSpeed + p.seed) * (p.wiggleAmp * 0.25);
-
-            if (p.fadingIn) {
-                p.alpha += p.fadeSpeed;
-                if (p.alpha >= 0.95) p.fadingIn = false;
-            } else {
-                p.alpha -= p.fadeSpeed;
-                if (p.alpha <= 0.1) p.fadingIn = true;
-            }
-
-            if (p.y < -10) {
-                p.y = height + 10;
-                p.x = Math.random() * width;
-                p.alpha = Math.random() * 0.5 + 0.2;
-            }
-            if (p.x < -10) p.x = width + 10;
-            if (p.x > width + 10) p.x = -10;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.colorPrefix + Math.max(0, Math.min(1, p.alpha)) + ')';
-            ctx.shadowColor = 'rgba(255, 100, 0, 0.8)';
-            ctx.shadowBlur = p.radius * 3;
-            ctx.fill();
-        }
-
-        settingsEmbersAnimId = requestAnimationFrame(renderEmbers);
-    }
-
-    settingsEmbersAnimId = requestAnimationFrame(renderEmbers);
-}
-
-function stopSettingsEmbers() {
-    settingsEmbersRunning = false;
-    if (settingsEmbersAnimId) {
-        cancelAnimationFrame(settingsEmbersAnimId);
-        settingsEmbersAnimId = null;
-    }
-}
-
-function clearAndStopSettingsEmbers() {
-    stopSettingsEmbers();
-    const canvas = document.getElementById('settingsCanvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-}
-
-// 7. INITIALISATION GLOBALE DU MODULE DE PARAMÈTRES
 function initSettingsModal() {
-    // Boutons de compatibilité
     const btnClose = document.getElementById('btnCloseSettings');
     if (btnClose) btnClose.onclick = closeSettingsModal;
 
@@ -859,9 +839,7 @@ function initSettingsModal() {
 
     const btnFs = document.getElementById('btnToggleFullscreen');
     if (btnFs) {
-        btnFs.onclick = () => {
-            toggleDisplayMode();
-        };
+        btnFs.onclick = () => toggleDisplayMode();
     }
 
     const btnSound = document.getElementById('btnSettingsSoundToggle');
@@ -872,15 +850,16 @@ function initSettingsModal() {
         };
     }
 
-    // Synchronisation sur changement du plein écran natif
     document.addEventListener('fullscreenchange', () => {
         settingsDisplayModeSignal.value = document.fullscreenElement ? 'fullscreen' : 'windowed';
         updateSettingsUI();
     });
 
-    // Écouteur clavier universel pour la navigation dans la fenêtre des options
     window.addEventListener('keydown', (e) => {
         if (!settingsOpenSignal.value) return;
+
+        const movesModalEl = document.getElementById('movesModal');
+        if (movesModalEl && !movesModalEl.classList.contains('hidden')) return;
 
         if (e.key === 'Escape' || e.key === 'Backspace') {
             e.preventDefault();
@@ -931,7 +910,6 @@ function initSettingsModal() {
 
         if (e.key === 'Tab') {
             e.preventDefault();
-            // Basculer d'onglet
             const curIdx = SETTINGS_TABS.findIndex(t => t.key === settingsActiveTabSignal.value);
             const nextIdx = (curIdx + (e.shiftKey ? -1 + SETTINGS_TABS.length : 1)) % SETTINGS_TABS.length;
             settingsActiveTabSignal.value = SETTINGS_TABS[nextIdx].key;

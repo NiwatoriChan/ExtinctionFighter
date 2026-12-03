@@ -11,7 +11,7 @@ const HEAVY_SPECIES_ALIASES = ['apatosaurus', 'ankylosaurus', 'pachyrhinosaurus'
 
 const SPEED_SPECIES_IDS = [
     'smilodon', 'terabird', 'quetzal', 'pulmonoscorpius',
-    'maiasaura', 'postosuchus', 'anomalocaris', 'jaekelopterus', 'gorgonopsia'
+    'parasaurolophus', 'postosuchus', 'anomalocaris', 'jaekelopterus', 'gorgonopsia'
 ];
 const SPEED_SPECIES_ALIASES = ['terror-bird', 'quetzalcoatlus'];
 

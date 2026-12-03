@@ -92,8 +92,6 @@ global.document = {
                 'btnPauseResume',
                 'btnPauseMoves',
                 'btnPauseSettings',
-                'btnPauseAudio',
-                'btnPauseResetCam',
                 'btnPauseRestart',
                 'btnPauseSelect',
                 'btnPauseMainMenu'
@@ -141,9 +139,17 @@ global.UIKit = {
                 'btnPauseSelect',
                 'btnPauseMainMenu'
             ];
+            const pauseListSlabIds = new Set([
+                'btnPauseResume',
+                'btnPauseMoves',
+                'btnPauseSettings',
+                'btnPauseRestart',
+                'btnPauseSelect',
+                'btnPauseMainMenu'
+            ]);
             ids.forEach(id => {
                 const btn = createElement('button', id);
-                if (id.startsWith('btnPause')) {
+                if (pauseListSlabIds.has(id)) {
                     btn.classList.add('stone-slab-btn');
                     btn.classList.add('pause-bone-btn');
                 }
@@ -178,7 +184,7 @@ console.log("   -> Pause menu opened successfully. isMatchPaused:", global.isMat
 console.log("3. Testing getPauseNavButtons()...");
 const navButtons = getPauseNavButtons();
 console.log("   -> Found navigation buttons count:", navButtons.length);
-if (navButtons.length !== 8) throw new Error(`Expected 8 buttons, got ${navButtons.length}`);
+if (navButtons.length !== 6) throw new Error(`Expected 6 buttons, got ${navButtons.length}`);
 
 console.log("4. Testing focus update...");
 pauseFocusIdx = 2; // Paramètres

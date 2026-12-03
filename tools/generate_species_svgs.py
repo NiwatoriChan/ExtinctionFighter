@@ -117,21 +117,21 @@ SPECIES_SPECS = {
             "M 645,372 C 712,398 778,452 820,515 C 775,478 722,428 640,396 Z",
         ],
     },
-    "maiasaura": {
-        "sci": "Maiasaura peeblesorum",
-        "primary": "#6a7355",
-        "secondary": "#4c533c",
-        "dark": "#2f3425",
-        "belly": "#b5ad93",
-        "accent": "#9e7348",
+    "parasaurolophus": {
+        "sci": "Parasaurolophus walkeri",
+        "primary": "#436552",
+        "secondary": "#2a4438",
+        "dark": "#1c2d25",
+        "belly": "#c2995f",
+        "accent": "#c84b28",
         "pattern": "hadrosaur_bands",
         "side_body": "M 275,335 C 335,215 495,195 645,235 C 725,258 765,315 760,370 C 680,415 415,420 285,375 Z",
-        "side_head": "M 755,220 C 795,192 875,205 928,238 C 942,252 932,272 895,274 L 772,268 Z",
-        "side_tail": "M 280,330 L 65,305 L 48,328 L 285,372 Z",
+        "side_head": "M 755,215 C 795,188 875,202 932,236 C 946,250 936,270 898,272 L 772,265 Z",
+        "side_tail": "M 280,322 L 55,312 L 42,334 L 285,376 Z",
         "top_body": "M 275,500 C 345,390 505,370 655,405 C 730,425 765,465 765,500 C 765,535 730,575 655,595 C 505,630 345,610 275,500 Z",
         "extras": [
-            # Preorbital solid crest bump
-            "M 805,202 L 828,176 L 855,205 Z",
+            # Iconic sweeping hollow tubular cranial crest (ROM 768)
+            "M 862,208 C 805,168 722,126 635,122 C 608,122 602,146 626,154 C 698,162 768,186 815,216 Z",
         ],
     },
     "apato": {

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>EXTINCTION KOMBAT 3D - Jurassic Blood</title>
+    <title>EXTINCTION FIGHTER 3D</title>
     <script>
     window.__testErrors = [];
     const __isTestMode = window.location.search.includes('test=1');
@@ -70,10 +70,10 @@
     <script src="js/libs/three-pathfinding.min.js"></script>
     <script src="js/libs/behaviortree.min.js"></script>
     <script src="js/libs/xstate.umd.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Permanent+Marker&family=Rubik+Wet+Paint&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="h-screen w-screen flex flex-col items-center justify-between bg-zinc-950 text-zinc-100 overflow-hidden">
+<body data-input-mode="keyboard" class="h-screen w-screen flex flex-col items-center justify-between bg-stone-950 text-stone-100 overflow-hidden">
 
     <!-- Les menus (en-tête, menu principal, sélection, arène, combat, fin de match, paramètres, grimoire) sont injectés par js/menus/*.js -->
     <main id="appMain" class="w-full h-full flex-1 flex flex-col items-center justify-start p-1 sm:p-2 relative overflow-hidden">
@@ -86,7 +86,7 @@
     <script src="js/fighters/pachyrhinosaurus.js"></script>
     <script src="js/fighters/ankylosaurus.js"></script>
     <script src="js/fighters/apatosaurus.js"></script>
-    <script src="js/fighters/maiasaura.js"></script>
+    <script src="js/fighters/parasaurolophus.js"></script>
     <script src="js/fighters/terror-bird.js"></script>
     <script src="js/fighters/postosuchus.js"></script>
     <script src="js/fighters/spinosaurus.js"></script>
@@ -147,12 +147,12 @@
     <script src="js/animations/apatosaurus/apatosaurus_jumping.js"></script>
     <script src="js/animations/apatosaurus/apatosaurus_attacking.js"></script>
     <script src="js/animations/apatosaurus/apatosaurus_fatality.js"></script>
-    <!-- Maiasaura -->
-    <script src="js/animations/maiasaura/maiasaura_idle.js"></script>
-    <script src="js/animations/maiasaura/maiasaura_walking.js"></script>
-    <script src="js/animations/maiasaura/maiasaura_jumping.js"></script>
-    <script src="js/animations/maiasaura/maiasaura_attacking.js"></script>
-    <script src="js/animations/maiasaura/maiasaura_fatality.js"></script>
+    <!-- Parasaurolophus -->
+    <script src="js/animations/parasaurolophus/parasaurolophus_idle.js"></script>
+    <script src="js/animations/parasaurolophus/parasaurolophus_walking.js"></script>
+    <script src="js/animations/parasaurolophus/parasaurolophus_jumping.js"></script>
+    <script src="js/animations/parasaurolophus/parasaurolophus_attacking.js"></script>
+    <script src="js/animations/parasaurolophus/parasaurolophus_fatality.js"></script>
     <!-- Terror Bird -->
     <script src="js/animations/terror-bird/terror_bird_idle.js"></script>
     <script src="js/animations/terror-bird/terror_bird_walking.js"></script>
@@ -264,6 +264,7 @@
     <script src="js/core/ai-behaviortree.js"></script>
     <script src="js/core/ai.js"></script>
     <!-- Menus (un fichier par menu) -->
+    <script src="js/menus/ui-components.js"></script>
     <script src="js/menus/header.js"></script>
     <script src="js/menus/main-menu.js"></script>
     <script src="js/menus/campaign-map.js"></script>

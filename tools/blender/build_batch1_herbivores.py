@@ -3,7 +3,7 @@ tools/blender/build_batch1_herbivores.py
 Batch 1 Blender sculpts & GLB exports:
 1. ankylo (Ankylosaurus magniventris)
 2. stegosaurus (Stegosaurus stenops)
-3. maiasaura (Maiasaura peeblesorum)
+3. parasaurolophus (Parasaurolophus walkeri)
 4. apato (Apatosaurus ajax)
 """
 
@@ -109,142 +109,9 @@ def build_stegosaurus():
     return build_stegosaurus_high_definition()
 
 
-def build_maiasaura():
-    clear_scene()
-    albedo, bump = tex_paths("maiasaura")
-    mat_body = make_pbr_material("Mat_BodyPrimary", (0.16, 0.18, 0.11, 1), roughness=0.74, metallic=0.02, albedo_path=albedo, bump_path=bump, bump_strength=0.26)
-    mat_crest = make_pbr_material("Mat_Accent", (0.36, 0.18, 0.07, 1), roughness=0.54, metallic=0.02)
-    mat_beak = make_pbr_material("Mat_Secondary", (0.10, 0.11, 0.07, 1), roughness=0.68, metallic=0.02)
-    mat_iris = make_pbr_material("Mat_Eye", (0.62, 0.42, 0.10, 1), roughness=0.12, emissive=(0.35, 0.22, 0.03, 1), emissive_strength=0.15)
-    mat_pupil = make_pbr_material("Mat_Pupil", (0.02, 0.02, 0.02, 1), roughness=0.1)
-
-    root = create_bone_node("Bone_Root")
-    hips = create_bone_node("Bone_Hips", (0.0, 0.0, 1.95), parent=root)
-    torso = create_bone_node("Bone_Torso", (0.0, 0.0, 0.0), parent=hips)
-
-    # Hadrosaur balanced body blended cleanly into neck & hips
-    build_organic_tube(
-        "Maia_Torso",
-        [
-            (-1.22, 0.0, 0.08, 0.24, 0.28),
-            (-0.75, 0.0, 0.12, 0.42, 0.48),
-            (-0.20, 0.0, 0.16, 0.52, 0.62),
-            (0.45, 0.0, 0.14, 0.50, 0.58),
-            (1.14, 0.0, 0.28, 0.28, 0.32),
-        ],
-        segs_u=22,
-        segs_v=22,
-        mat=mat_body,
-        parent=torso,
-        dorsal_keel=0.12,
-        belly_flat=0.12,
-        subdiv=1,
-    )
-
-    neck = create_bone_node("Bone_Neck", (0.94, 0.0, 0.22), parent=torso)
-    build_organic_tube(
-        "Maia_Neck",
-        [(-0.24, 0.0, -0.10, 0.34, 0.38), (0.04, 0.0, 0.06, 0.28, 0.32), (0.36, 0.0, 0.34, 0.22, 0.25), (0.66, 0.0, 0.66, 0.18, 0.20)],
-        segs_u=16,
-        segs_v=16,
-        mat=mat_body,
-        parent=neck,
-        taper_start=True,
-        taper_end=True,
-        subdiv=1,
-    )
-
-    head = create_bone_node("Bone_Head", (0.60, 0.0, 0.64), parent=neck)
-    # Duck-billed hadrosaur skull + broad flared duck bill
-    build_organic_tube(
-        "Maia_Skull",
-        [
-            (-0.14, 0.0, 0.02, 0.22, 0.22),
-            (0.18, 0.0, 0.04, 0.23, 0.22),
-            (0.42, 0.0, 0.0, 0.21, 0.18),
-            (0.72, 0.0, -0.07, 0.27, 0.10),
-            (0.96, 0.0, -0.11, 0.25, 0.06),
-        ],
-        segs_u=18,
-        segs_v=16,
-        mat=mat_body,
-        parent=head,
-        belly_flat=0.35,
-        taper_start=True,
-        subdiv=1,
-    )
-    build_organic_tube(
-        "Maia_BillRim",
-        [(0.62, 0.0, -0.08, 0.27, 0.07), (0.94, 0.0, -0.11, 0.25, 0.05)],
-        segs_u=16,
-        segs_v=8,
-        mat=mat_beak,
-        parent=head,
-        subdiv=1,
-    )
-
-    # Sleek elongated hadrosaurian supraorbital crest ridge (Special_SonicCrest)
-    crest = create_bone_node("Special_SonicCrest", (0.26, 0.0, 0.16), parent=head)
-    build_osteoderm_plate("Maia_CrestPlate", width=0.44, height=0.14, thickness=0.055, mat=mat_crest, parent=crest, local_pos=(0.0, 0.0, -0.02), rot=(0.0, -0.30, 0.0), shape='diamond')
-
-    for s in (-1, 1):
-        build_anatomical_eye(f"Maia_Eye_{s}", 0.055, mat_iris, mat_pupil, head, (0.22, s * 0.21, 0.08))
-
-    jaw = create_bone_node("Bone_Jaw", (0.14, 0.0, -0.12), parent=head)
-    build_organic_tube("Maia_Jaw", [(0.0, 0.0, 0.0, 0.18, 0.08), (0.68, 0.0, -0.03, 0.19, 0.06)], segs_u=14, segs_v=10, mat=mat_body, parent=jaw, subdiv=1)
-
-    # Forearms (Bone_Arm0..1)
-    for idx, ly in enumerate((0.48, -0.48)):
-        side = 1.0 if ly > 0 else -1.0
-        arm = create_bone_node(f"Bone_Arm{idx}", (0.72, ly, -0.02), parent=torso)
-        build_organic_tube(
-            f"Maia_Arm{idx}",
-            [(0.0, 0.0, 0.0, 0.12, 0.14), (0.18, side * 0.04, -0.45, 0.09, 0.10), (0.34, side * 0.02, -0.92, 0.11, 0.07)],
-            segs_u=12,
-            segs_v=12,
-            mat=mat_body,
-            parent=arm,
-            subdiv=1,
-        )
-
-    # Hind legs (Bone_Leg0..1)
-    for idx, ly in enumerate((0.46, -0.46)):
-        side = 1.0 if ly > 0 else -1.0
-        build_quadruped_leg(
-            f"Bone_Leg{idx}",
-            (-0.36, ly, -0.08),
-            (0.24, side * 0.03, -0.82),
-            (-0.18, side * 0.02, -1.42),
-            (0.08, side * 0.02, -1.87),
-            0.30,
-            0.16,
-            mat_body,
-            mat_beak,
-            hips,
-        )
-
-    # Continuous overlapping laterally-compressed balancing tail (4 segments matching maiasaura.js)
-    t_lens = (0.84, 0.82, 0.78, 0.72)
-    t_rads = (0.36, 0.27, 0.19, 0.12, 0.05)
-    p_tail = torso
-    for i, tlen in enumerate(t_lens):
-        seg = create_bone_node(f"Bone_Tail{i}", (-1.00 if i == 0 else -t_lens[i - 1], 0.0, 0.08 if i == 0 else 0.0), parent=p_tail)
-        build_organic_tube(
-            f"Maia_TailSeg{i}",
-            [(0.12, 0.0, 0.0, t_rads[i] * 0.76, t_rads[i] * 1.28), (-tlen - 0.06, 0.0, 0.0, t_rads[i + 1] * 0.76, t_rads[i + 1] * 1.28)],
-            segs_u=14,
-            segs_v=12,
-            mat=mat_body,
-            parent=seg,
-            taper_start=False,
-            taper_end=(i == len(t_lens) - 1),
-            subdiv=1,
-        )
-        p_tail = seg
-
-    out = os.path.join(OUT_DIR, "maiasaura.glb")
-    sz = export_fighter_glb(out)
-    print(f"[GLB OK] maiasaura -> {out} ({sz} bytes)")
+def build_parasaurolophus():
+    from parasaurolophus_sculptor import build_parasaurolophus_high_definition
+    return build_parasaurolophus_high_definition()
 
 
 def build_apato():
@@ -255,7 +122,7 @@ def build_apato():
 def run_all():
     build_ankylo()
     build_stegosaurus()
-    build_maiasaura()
+    build_parasaurolophus()
     build_apato()
 
 

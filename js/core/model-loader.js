@@ -8,7 +8,7 @@ const GLB_FIGHTER_IDS = new Set([
     'apato',
     'dragon',
     'gorgonopsia',
-    'maiasaura',
+    'parasaurolophus',
     'pachyrhino',
     'giantsloth',
     'postosuchus',
@@ -36,7 +36,7 @@ function reportGlbLoadError(fighterId, err) {
     const hint = isFileProto
         ? ' Le jeu doit être lancé via un serveur HTTP local (start.bat sous Windows ou ./start.sh sous Linux/macOS).'
         : '';
-    const msg = `[Extinction Kombat 3D] Échec critique du chargement du modèle GLB (${fighterId || 'inconnu'}) : ${reason}.${hint}`;
+    const msg = `[Extinction Fighter 3D] Échec critique du chargement du modèle GLB (${fighterId || 'inconnu'}) : ${reason}.${hint}`;
 
     console.error(msg, err);
     if (typeof window !== 'undefined') {

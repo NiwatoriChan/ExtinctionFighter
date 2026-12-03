@@ -50,7 +50,7 @@ def make_driver():
 
 ALL_OVERHAULED = [
     "ankylo", "anomalocaris", "apato", "dragon", "giantsloth",
-    "maiasaura", "pachyrhino", "postosuchus", "pulmonoscorpius", "quetzal",
+    "parasaurolophus", "pachyrhino", "postosuchus", "pulmonoscorpius", "quetzal",
     "smilodon", "spinosaurus", "stegosaurus", "terabird", "therizino", "trex",
 ]
 

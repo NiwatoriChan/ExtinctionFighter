@@ -168,7 +168,7 @@ const allFighters = [
     { id: 'pachyrhino', name: 'PACHYRHINOSAURE', maxHp: 1100, stats: { pow: 48 }, walkSpeed: 7.0 },
     { id: 'ankylo', name: 'ANKYLOSAURE', maxHp: 1250, stats: { pow: 55 }, walkSpeed: 6.2 },
     { id: 'apato', name: 'APATOSAURE', maxHp: 1400, stats: { pow: 58 }, walkSpeed: 5.8 },
-    { id: 'maiasaura', name: 'MAIASAURA', maxHp: 980, stats: { pow: 45 }, walkSpeed: 8.2 },
+    { id: 'parasaurolophus', name: 'PARASAUROLOPHUS', maxHp: 980, stats: { pow: 45 }, walkSpeed: 8.2 },
     { id: 'terabird', name: 'OISEAU DE TERREUR', maxHp: 920, stats: { pow: 50 }, walkSpeed: 8.5 },
     { id: 'postosuchus', name: 'POSTOSUCHUS', maxHp: 1020, stats: { pow: 51 }, walkSpeed: 7.4 },
     { id: 'spinosaurus', name: 'SPINOSAURE', maxHp: 1150, stats: { pow: 54 }, walkSpeed: 7.2 },

@@ -1,211 +1,638 @@
 :root {
-    --mk-gold: #f59e0b;
-    --mk-red: #dc2626;
+    --ef-gold: #f59e0b;
+    --ef-gold-light: #fef08a;
+    --ef-ember: #ea580c;
+    --ef-crimson: #dc2626;
+    --ef-stone-950: #0c0a09;
+    --ef-stone-900: #161311;
+    --ef-stone-800: #231f1c;
+    --ef-stone-rim: #575049;
+    --ef-p1: #38bdf8;
+    --ef-p1-dark: #0284c7;
+    --ef-p1-glow: rgba(56, 189, 248, 0.85);
+    --ef-p2: #ef4444;
+    --ef-p2-dark: #b91c1c;
+    --ef-p2-glow: rgba(239, 68, 68, 0.85);
+
+    --mk-gold: var(--ef-gold);
+    --mk-red: var(--ef-crimson);
     --mk-blood: #7f1d1d;
-    --mk-dark: #090a0f;
-    --stone-rim: #5a5d70;
-    --stone-bg: #15161e;
+    --mk-dark: var(--ef-stone-950);
+    --stone-rim: var(--ef-stone-rim);
+    --stone-bg: var(--ef-stone-900);
 }
+
 * {
     box-sizing: border-box;
     user-select: none;
     -webkit-user-select: none;
+    scrollbar-width: thin;
+    scrollbar-color: #4b443e #0c0a09;
 }
+
 html, body {
     width: 100%;
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #07070a;
-    background-image: radial-gradient(circle at 50% 30%, rgba(180, 83, 9, 0.12) 0%, rgba(7, 7, 10, 0.98) 75%);
-    color: #f8fafc;
-    font-family: 'Rajdhani', sans-serif;
+    background-color: #090807;
+    background-image: radial-gradient(circle at 50% 30%, rgba(180, 83, 9, 0.12) 0%, rgba(9, 8, 7, 0.98) 78%);
+    color: #f5f5f4;
+    font-family: 'Chakra Petch', sans-serif;
     overflow: hidden;
 }
 
-/* Custom Prehistoric Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #090a0f;
+    background: #0c0a09;
 }
 ::-webkit-scrollbar-thumb {
-    background: #3f4150;
+    background: #443d37;
     border-radius: 3px;
-    border: 1px solid #5a5d70;
+    border: 1px solid #635950;
 }
 ::-webkit-scrollbar-thumb:hover {
     background: #f59e0b;
 }
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #3f4150 #090a0f;
-}
 
-/* ==================== PREHISTORIC TYPOGRAPHY ==================== */
-.font-cinzel { font-family: 'Cinzel Decorative', serif; }
-.font-marker { font-family: 'Permanent Marker', cursive; }
-.font-rubik { font-family: 'Rubik Wet Paint', cursive; }
+/* ==================== 2-FONT PREHISTORIC TYPOGRAPHY SYSTEM ==================== */
+.font-cinzel { font-family: 'Cinzel', serif; }
 .font-chakra { font-family: 'Chakra Petch', sans-serif; }
 
 .mk-title {
-    font-family: 'Cinzel Decorative', serif;
+    font-family: 'Cinzel', serif;
     color: #fef08a;
-    text-shadow: 0 0 16px rgba(245, 158, 11, 0.75), 0 2px 4px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.7), 0 2px 4px rgba(0, 0, 0, 0.92);
 }
+
 .mk-banner {
-    font-family: 'Cinzel Decorative', serif;
+    font-family: 'Cinzel', serif;
     color: #fef08a;
-    text-shadow: 0 0 25px #ef4444, 0 0 10px #f59e0b, 0 4px 8px #000;
+    text-shadow: 0 0 24px #ef4444, 0 0 10px #f59e0b, 0 4px 8px #000;
 }
+
 .gold-carved-text {
     color: #fef08a;
     text-shadow: 0 1px 0 #78350f, 0 -1px 0 #000, 0 0 12px rgba(245, 158, 11, 0.6);
 }
 
-/* ==================== ANCIENT PREHISTORIC STONE PANELS & SLABS ==================== */
-/* Panneaux mégalithiques en pierre basaltique taillée avec biseaux et rivets */
-.stone-panel {
-    background: linear-gradient(150deg, rgba(35, 37, 48, 0.92) 0%, rgba(20, 21, 28, 0.96) 50%, rgba(12, 13, 18, 0.98) 100%);
-    border: 2px solid #4f5263;
-    box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.18), inset -1px -1px 3px rgba(0, 0, 0, 0.85), 0 10px 30px rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+/* ==================== VISUAL LANGUAGE #1 : PAINTERLY STONE & BONE PNG ==================== */
+
+/* Universal Carved Title Plaque (pause_title_plaque_base.png) */
+.ef-title-plaque {
+    position: relative;
+    width: clamp(270px, 34vw, 410px);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.45));
+    pointer-events: none;
+}
+
+.ef-title-plaque-sm {
+    width: clamp(220px, 26vw, 310px);
+    height: 52px;
+}
+
+.ef-title-plaque-lg {
+    width: clamp(300px, 40vw, 480px);
+    height: 70px;
+}
+
+.ef-title-plaque-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.ef-title-plaque-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 36px;
+}
+
+.ef-title-plaque-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(1rem, 1.9vw, 1.55rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.08;
+    margin: 0;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef08a 38%, #f59e0b 75%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 3px #000) drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+}
+
+.ef-title-plaque-sm .ef-title-plaque-text {
+    font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+}
+
+.ef-title-plaque-lg .ef-title-plaque-text {
+    font-size: clamp(1.1rem, 2.1vw, 1.7rem);
+}
+
+.ef-title-plaque-sub {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fde68a;
+    text-shadow: 0 1px 3px #000;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+/* Monolith Stone Slab Panel (settings_main_slab.png) */
+.ef-slab-panel {
+    background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
+    border: 1.5px solid rgba(120, 102, 84, 0.55);
+    border-radius: 14px;
+    box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.88), 0 16px 38px rgba(0, 0, 0, 0.92);
     position: relative;
 }
 
-.stone-panel::before {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    pointer-events: none;
-    border-radius: inherit;
+/* Riveted Dark Basalt Sub-Card (stat_plaque_frame.png) */
+.ef-stat-plaque {
+    background-color: #151210;
+    background-image: url('../assets/ui/stat_plaque_frame.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.9), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    position: relative;
 }
 
-/* Plaques de titre biseautées taillées dans la roche */
+/* Primary Stone Slab Action Button (stone_slab_normal.png / stone_slab_active.png) */
+.ef-btn-slab {
+    position: relative;
+    background-image: url('../assets/ui/stone_slab_normal.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: none;
+    color: #f5f5f4;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(0.75rem, 1vw, 0.9rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px #000;
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.92));
+    min-height: 44px;
+    padding: 0.55rem 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.16s ease, color 0.15s ease;
+}
+
+.ef-btn-slab:hover,
+.ef-btn-slab.active,
+.ef-btn-slab.selected {
+    background-image: url('../assets/ui/stone_slab_active.png');
+    color: #fffbeb;
+    text-shadow: 0 0 12px rgba(254, 240, 138, 0.95), 0 2px 4px #000;
+    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.78)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.95));
+    transform: translateY(-1px) scale(1.02);
+}
+
+.ef-btn-slab:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.ef-btn-slab-cta {
+    background-image: url('../assets/ui/stone_slab_active.png');
+    color: #fffbeb;
+    text-shadow: 0 0 10px rgba(254, 240, 138, 0.85), 0 2px 4px #000;
+    filter: drop-shadow(0 0 14px rgba(234, 88, 12, 0.7)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.95));
+}
+
+.ef-btn-slab-cta:hover {
+    filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.95)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.98)) brightness(1.08);
+    transform: translateY(-2px) scale(1.025);
+}
+
+.ef-btn-slab:disabled,
+.ef-btn-slab.is-disabled {
+    background-image: url('../assets/ui/stone_slab_normal.png') !important;
+    opacity: 0.55;
+    filter: grayscale(0.75) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85)) !important;
+    cursor: not-allowed;
+    transform: none !important;
+    color: #a8a29e !important;
+}
+
+/* Compact Secondary Stone Label Button (stone_label_slab.png -> toggle_btn_active.png) */
+.ef-btn-compact {
+    position: relative;
+    background-image: url('../assets/ui/stone_label_slab.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: none;
+    color: #e7e5e4;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+    padding: 0.42rem 0.95rem;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.88));
+    transition: transform 0.14s ease, filter 0.14s ease, color 0.14s ease;
+}
+
+.ef-btn-compact:hover {
+    color: #fef08a;
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.72)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95)) brightness(1.14);
+    transform: translateY(-1px);
+}
+
+.ef-btn-compact:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+.ef-btn-compact.is-active,
+.ef-btn-compact.active {
+    background-image: url('../assets/ui/toggle_btn_active.png');
+    color: #fffbeb;
+    text-shadow: 0 0 8px rgba(251, 146, 60, 0.95), 0 1px 3px #000;
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.75));
+}
+
+/* HUD Fighter Name Plaque (stone_label_slab.png) */
+.ef-hud-name-plaque {
+    background-image: url('../assets/ui/stone_label_slab.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    padding: 0.2rem 1rem;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.92));
+}
+
+/* Unified Bottom Footer Bar & Input-Aware Prompts */
+.ef-footer-bar {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(22, 18, 15, 0.84) 0%, rgba(10, 9, 8, 0.96) 100%);
+    border-top: 1.5px solid #4a423b;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(254, 240, 138, 0.08);
+    padding: 0.5rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+}
+
+.ef-prompts-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.74rem;
+}
+
+.ef-prompt-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.ef-prompt-clickable {
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.ef-prompt-clickable:hover {
+    background-color: rgba(245, 158, 11, 0.14);
+    transform: translateY(-1px);
+}
+
+.ef-key-gp,
+.ef-key-kb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1rem 0.42rem;
+    border-radius: 0.28rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.68rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    background: linear-gradient(180deg, #332e29, #181512);
+    border: 1px solid #6b5f53;
+    color: #fef08a;
+    text-shadow: 0 1px 2px #000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.ef-key-confirm {
+    border-color: rgba(74, 222, 128, 0.75);
+    color: #86efac;
+}
+.ef-key-back {
+    border-color: rgba(248, 113, 113, 0.75);
+    color: #fca5a5;
+}
+.ef-key-alt {
+    border-color: rgba(56, 189, 248, 0.75);
+    color: #7dd3fc;
+}
+
+body:not([data-input-mode="gamepad"]) .ef-prompt-gp {
+    display: none !important;
+}
+body[data-input-mode="gamepad"] .ef-prompt-kb {
+    display: none !important;
+}
+
+/* ==================== FALLBACK STONE PANELS & BUTTONS (COMPATIBILITY) ==================== */
+.stone-panel {
+    background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
+    border: 1.5px solid #575049;
+    box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.85), 0 12px 32px rgba(0, 0, 0, 0.88);
+    position: relative;
+}
+
 .stone-plaque-title {
-    background: linear-gradient(180deg, #3a3c48 0%, #20212a 50%, #13141a 100%);
-    border: 2px solid #5a5d6e;
-    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.25), inset 0 -2px 3px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.85);
-    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+    background-image: url('../assets/ui/stone_label_slab.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9));
 }
 
-/* Cadres massifs pour les barres de vie */
 .stone-frame-heavy {
-    background: linear-gradient(180deg, #343642 0%, #1d1e26 40%, #101116 100%);
-    border: 2.5px solid #525567;
-    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.2), inset -2px -2px 4px rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.9);
+    background: linear-gradient(180deg, #322c27 0%, #1d1916 45%, #0f0d0b 100%);
+    border: 2.5px solid #575049;
+    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.16), inset -2px -2px 4px rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.9);
 }
 
-/* Boutons taillés dans la roche */
 .stone-btn {
-    background: linear-gradient(180deg, #323441 0%, #1e1f28 55%, #101117 100%);
-    border: 2px solid #56596b;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(180deg, #342f2a 0%, #201c19 55%, #120f0d 100%);
+    border: 1.5px solid #5c534b;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.82), inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(0, 0, 0, 0.85);
     transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .stone-btn:hover {
     border-color: #f59e0b;
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.35);
-    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
 }
 .stone-btn:active {
-    transform: translateY(2px) scale(0.96);
+    transform: translateY(1px) scale(0.97);
     border-color: #ef4444;
     box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
 }
 
-/* ==================== CHARACTER SELECT CARDS ==================== */
+/* ==================== CHARACTER SELECT CARDS (P1 = CYAN, P2 = CRIMSON) ==================== */
 .stone-card {
-    background: linear-gradient(150deg, rgba(32, 34, 44, 0.85) 0%, rgba(18, 19, 25, 0.95) 100%);
-    border: 2px solid #404354;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.12);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(155deg, rgba(34, 30, 27, 0.9) 0%, rgba(16, 14, 12, 0.96) 100%);
+    border: 2px solid #443d37;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .stone-card:hover {
-    background: linear-gradient(150deg, rgba(46, 49, 64, 0.92) 0%, rgba(26, 28, 38, 0.98) 100%);
+    background: linear-gradient(155deg, rgba(48, 42, 37, 0.95) 0%, rgba(24, 21, 18, 0.98) 100%);
     border-color: #f59e0b;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.22);
 }
 
-.dino-face-slot {
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95));
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.stone-card:hover .dino-face-slot {
-    transform: scale(1.1) translateY(-2px);
-}
-.stone-card.selected-p1 .dino-face-slot {
-    filter: drop-shadow(0 4px 16px rgba(239, 68, 68, 0.9));
-    animation: gentleBob 2.2s infinite ease-in-out;
-}
-.stone-card.selected-p2 .dino-face-slot {
-    filter: drop-shadow(0 4px 16px rgba(59, 130, 246, 0.9));
-    animation: gentleBob 2.2s infinite ease-in-out;
+.character-select-stage-bg {
+    background-color: #0c0a09;
+    background-image: url('../assets/mockups/character_select_clean_bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
-/* Cartes sélectionnées avec runes et lueur volcanique / boréale */
-.stone-card.selected-p1 {
-    background: radial-gradient(circle at center, rgba(185, 28, 28, 0.35) 0%, rgba(26, 12, 12, 0.95) 100%) !important;
-    border-color: #ef4444 !important;
-    box-shadow: 0 0 24px rgba(239, 68, 68, 0.75), inset 0 0 16px rgba(239, 68, 68, 0.4) !important;
-    transform: translateY(-3px) scale(1.02);
-}
-.stone-card.selected-p2 {
-    background: radial-gradient(circle at center, rgba(29, 78, 216, 0.35) 0%, rgba(12, 20, 36, 0.95) 100%) !important;
-    border-color: #3b82f6 !important;
-    box-shadow: 0 0 24px rgba(59, 130, 246, 0.75), inset 0 0 16px rgba(59, 130, 246, 0.4) !important;
-    transform: translateY(-3px) scale(1.02);
-}
-.stone-card.selected-p1.selected-p2 {
-    background: radial-gradient(circle at center, rgba(245, 158, 11, 0.35) 0%, rgba(28, 20, 10, 0.95) 100%) !important;
-    border-color: #f59e0b !important;
-    box-shadow: 0 0 28px rgba(245, 158, 11, 0.8), inset 0 0 18px rgba(245, 158, 11, 0.45) !important;
+.pedestal-stage-glow {
+    background: radial-gradient(ellipse 68% 36% at 50% 80%, rgba(245, 158, 11, 0.16) 0%, rgba(12, 10, 9, 0) 70%);
 }
 
-@keyframes gentleBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+/* Grille de bêtes sur plaque de pierre PNG */
+.beast-grid-frame {
+    background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
+    border: 2px solid #575049;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.92), 0 16px 40px rgba(0, 0, 0, 0.96);
+    position: relative;
+    border-radius: 0.95rem;
 }
 
-/* ==================== IN-BATTLE HUD (MATCHING REFERENCE IMAGE) ==================== */
-/* Barre de vie à gradient lave incandescente et reflet lustré */
+/* Carte carrée individuelle de créature */
+.beast-card {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(160deg, #2a2521 0%, #171412 60%, #0d0c0b 100%);
+    border: 2px solid #443d37;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.85);
+    border-radius: 0.45rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.beast-card:hover {
+    border-color: #f59e0b;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    z-index: 10;
+}
+
+/* Sélection Joueur 1 (Cyan) */
+.beast-card.selected-p1 {
+    border: 2.5px solid var(--ef-p1) !important;
+    box-shadow: 0 0 22px var(--ef-p1-glow), inset 0 0 12px rgba(56, 189, 248, 0.45) !important;
+    transform: scale(1.04);
+    z-index: 15;
+}
+/* Sélection Joueur 2 (Rouge) */
+.beast-card.selected-p2 {
+    border: 2.5px solid var(--ef-p2) !important;
+    box-shadow: 0 0 22px var(--ef-p2-glow), inset 0 0 12px rgba(239, 68, 68, 0.45) !important;
+    transform: scale(1.04);
+    z-index: 15;
+}
+/* Sélection Commune P1 et P2 */
+.beast-card.selected-p1.selected-p2 {
+    border: 2.5px solid #f59e0b !important;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.95), 0 0 12px rgba(56, 189, 248, 0.75), 0 0 12px rgba(239, 68, 68, 0.75) !important;
+    transform: scale(1.05);
+    z-index: 18;
+}
+
+.p1-flag-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--ef-p1-dark);
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.62rem;
+    padding: 0.08rem 0.4rem;
+    border-bottom-right-radius: 0.35rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 8px var(--ef-p1);
+    z-index: 20;
+}
+.p2-flag-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--ef-p2-dark);
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.62rem;
+    padding: 0.08rem 0.4rem;
+    border-bottom-left-radius: 0.35rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 8px var(--ef-p2);
+    z-index: 20;
+}
+
+.beast-name-plaque {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(28, 24, 21, 0.92) 0%, rgba(12, 10, 9, 0.98) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.14rem 0.12rem;
+    text-align: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f5f5f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 10;
+}
+
+/* Jauges de statistiques */
+.stat-slot-trough {
+    background: #141211;
+    border: 1.5px solid #443d37;
+    border-radius: 0.25rem;
+    height: 0.72rem;
+    padding: 1.5px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95), 0 1px 1px rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.beast-stat-plaque {
+    background-color: #161311;
+    background-image: url('../assets/ui/stat_plaque_frame.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 0.7rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.94), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.stat-bar-cyan {
+    height: 100%;
+    border-radius: 0.15rem;
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 70%, #bae6fd 100%);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stat-bar-fire {
+    height: 100%;
+    border-radius: 0.15rem;
+    background: linear-gradient(90deg, #c2410c 0%, #f97316 70%, #fef08a 100%);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.75);
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stat-bar-red {
+    height: 100%;
+    border-radius: 0.15rem;
+    background: linear-gradient(90deg, #991b1b 0%, #ef4444 70%, #fca5a5 100%);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==================== IN-BATTLE HUD ==================== */
 .health-bar-molten {
     background: linear-gradient(180deg, #ffffff 0%, #fef08a 12%, #f59e0b 42%, #ea580c 72%, #b91c1c 100%);
-    box-shadow: 0 0 16px rgba(245, 158, 11, 0.85), inset 0 2px 2px rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.8), inset 0 2px 2px rgba(255, 255, 255, 0.9);
 }
 .damage-trail {
     background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%);
 }
 
-/* Jauge d'énergie / rage cyan électrique */
 .fury-bar-cyan {
     background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 25%, #0284c7 65%, #075985 100%);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.85);
 }
 
-/* COMBO xN Splatter Pop-in */
 @keyframes comboPopIn {
     0% { transform: scale(0.6) rotate(-14deg); opacity: 0; }
-    50% { transform: scale(1.25) rotate(-5deg); opacity: 1; }
+    50% { transform: scale(1.22) rotate(-5deg); opacity: 1; }
     100% { transform: scale(1) rotate(-7deg); opacity: 1; }
 }
 .combo-pop-animate {
     animation: comboPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ==================== FRENZY READY WHEEL (BOTTOM-LEFT) ==================== */
+/* ==================== FRENZY / SUPER READY WHEEL ==================== */
 @keyframes frenzySurge {
     0%, 100% {
-        filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.95)) drop-shadow(0 0 35px rgba(239, 68, 68, 0.85));
+        filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.9)) drop-shadow(0 0 32px rgba(239, 68, 68, 0.8));
         transform: scale(1);
     }
     50% {
-        filter: drop-shadow(0 0 30px rgba(251, 191, 36, 1)) drop-shadow(0 0 52px rgba(220, 38, 38, 1));
+        filter: drop-shadow(0 0 28px rgba(251, 191, 36, 1)) drop-shadow(0 0 48px rgba(220, 38, 38, 0.95));
         transform: scale(1.04);
     }
 }
@@ -222,23 +649,24 @@ html, body {
 }
 
 .frenzy-text-blood {
-    font-family: 'Rubik Wet Paint', 'Permanent Marker', cursive;
-    color: #ef4444;
-    text-shadow: 0 0 18px rgba(220, 38, 38, 0.95), 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000;
-    letter-spacing: 0.05em;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: #fca5a5;
+    text-shadow: 0 0 14px rgba(220, 38, 38, 0.95), 0 2px 4px #000;
+    letter-spacing: 0.08em;
 }
 
-/* ==================== CIRCULAR ACTION MEDALLIONS (BOTTOM-RIGHT) ==================== */
+/* ==================== CIRCULAR ACTION MEDALLIONS ==================== */
 .action-medallion {
-    background: radial-gradient(circle at 35% 30%, #474957 0%, #252631 55%, #121319 100%);
-    border: 3px solid #636679;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.9), inset 0 2px 3px rgba(255, 255, 255, 0.3), inset 0 -3px 5px rgba(0, 0, 0, 0.85);
+    background: radial-gradient(circle at 35% 30%, #47413c 0%, #26221e 55%, #12100e 100%);
+    border: 2.5px solid #6b6157;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.9), inset 0 2px 3px rgba(255, 255, 255, 0.25), inset 0 -3px 5px rgba(0, 0, 0, 0.85);
     transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
     touch-action: manipulation;
 }
 .action-medallion:hover {
     border-color: #f59e0b;
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.75), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.75), inset 0 2px 4px rgba(255, 255, 255, 0.45);
     transform: translateY(-2px);
 }
 .action-medallion:active, .action-medallion.active-press {
@@ -247,14 +675,7 @@ html, body {
     box-shadow: 0 0 22px rgba(239, 68, 68, 0.8);
 }
 
-/* Badges de buffs tribaux */
-.status-badge {
-    background: linear-gradient(145deg, #2a2c37, #181922);
-    border: 2px solid #5a5d70;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 4px 8px rgba(0, 0, 0, 0.85);
-}
-
-/* ==================== COOLDOWNS & FATALITY ==================== */
+/* ==================== COOLDOWNS & PULSE ==================== */
 .btn-on-cooldown {
     opacity: 0.65 !important;
     filter: brightness(0.65) contrast(0.9) !important;
@@ -282,13 +703,13 @@ html, body {
     50% { filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.95)); transform: scale(1.03); }
 }
 .finish-pulse {
-    animation: pulseGlow 0.8s infinite ease-in-out;
+    animation: pulseGlow 0.9s infinite ease-in-out;
 }
 
 /* ==================== GAMEPAD FOCUS ==================== */
 .gamepad-focused {
     outline: 3px solid #f59e0b !important;
-    outline-offset: 3px !important;
+    outline-offset: 2px !important;
     box-shadow: 0 0 22px rgba(245, 158, 11, 0.9), inset 0 0 12px rgba(245, 158, 11, 0.4) !important;
     border-color: #f59e0b !important;
     transform: scale(1.03) !important;
@@ -296,428 +717,23 @@ html, body {
     z-index: 30 !important;
 }
 
-.gp-key {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.4rem;
-    height: 1.4rem;
-    padding: 0 0.3rem;
-    border-radius: 0.375rem;
-    background: linear-gradient(180deg, #323440, #121319);
-    border: 1px solid rgba(245, 158, 11, 0.7);
-    color: #fef08a;
-    font-size: 0.65rem;
-    font-weight: 900;
-    line-height: 1;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
-}
-.gp-key-action {
-    background: linear-gradient(180deg, #dc2626, #7f1d1d);
-    border-color: #f87171;
-    color: #fff;
-}
-.gp-key-gold {
-    background: linear-gradient(180deg, #d97706, #78350f);
-    border-color: #fde047;
-    color: #fff;
-}
-
 /* ==================== PREHISTORIC STONE SLAB BUTTONS (MAIN MENU) ==================== */
 .stone-slab-btn {
     background: linear-gradient(175deg, #383533 0%, #262321 45%, #181615 100%);
-    border: 2.5px solid #57524c;
-    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.22), inset 0 -3px 5px rgba(0, 0, 0, 0.9), 0 6px 14px rgba(0, 0, 0, 0.85);
-    clip-path: polygon(0 8px, 8px 0, calc(100% - 10px) 0, 100% 7px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+    border: 2px solid #57524c;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.2), inset 0 -3px 5px rgba(0, 0, 0, 0.9), 0 6px 14px rgba(0, 0, 0, 0.85);
     color: #e5e5e5;
-    font-family: 'Cinzel Decorative', serif;
+    font-family: 'Cinzel', serif;
     font-weight: 900;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    text-shadow: 0 2px 4px #000, 0 -1px 0 rgba(255, 255, 255, 0.15);
+    text-shadow: 0 2px 4px #000;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     cursor: pointer;
 }
-.stone-slab-btn::before {
-    content: '';
-    position: absolute;
-    inset: 2px;
-    border: 1px dashed rgba(255, 255, 255, 0.08);
-    pointer-events: none;
-    clip-path: inherit;
-}
-.stone-slab-btn:hover {
-    background: linear-gradient(175deg, #4d4945 0%, #34302c 45%, #221f1c 100%);
-    border-color: #d97706;
-    color: #fef08a;
-    transform: translateX(4px) scale(1.02);
-    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 0 20px rgba(217, 119, 6, 0.4), 0 8px 18px rgba(0, 0, 0, 0.9);
-}
-.stone-slab-btn.active, .stone-slab-btn.selected {
-    background: linear-gradient(135deg, #c2410c 0%, #ea580c 35%, #b45309 70%, #451a03 100%) !important;
-    border-color: #f59e0b !important;
-    color: #ffffff !important;
-    text-shadow: 0 0 14px #f59e0b, 0 2px 5px #000000 !important;
-    box-shadow: 0 0 30px rgba(245, 158, 11, 0.8), inset 0 0 16px rgba(254, 240, 138, 0.6), 0 8px 20px rgba(0, 0, 0, 0.95) !important;
-    transform: translateX(6px) scale(1.03) !important;
-}
 
-/* ==================== PRIMAL CLASH LOGO TABLET ==================== */
-.primal-logo-tablet {
-    background: radial-gradient(circle at center, rgba(45, 38, 35, 0.96) 0%, rgba(20, 17, 15, 0.98) 100%);
-    border: 3.5px solid #635b54;
-    box-shadow: inset 0 4px 6px rgba(255, 255, 255, 0.18), inset 0 -5px 8px rgba(0, 0, 0, 0.95), 0 16px 40px rgba(0, 0, 0, 0.95);
-    border-radius: 1.25rem;
-    position: relative;
-}
-
-/* Logo typography with molten magma effects */
-.logo-extinction-text {
-    font-family: 'Cinzel Decorative', serif;
-    font-weight: 900;
-    color: #f4ede4;
-    text-shadow: 0 4px 0 #3a322c, 0 7px 14px rgba(0, 0, 0, 0.95), 0 0 20px rgba(254, 243, 199, 0.3);
-    letter-spacing: 0.08em;
-}
-.logo-kombat-text {
-    font-family: 'Cinzel Decorative', serif;
-    font-weight: 900;
-    background: linear-gradient(180deg, #ffffff 0%, #fef08a 20%, #f59e0b 55%, #dc2626 85%, #7f1d1d 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(245, 158, 11, 0.9));
-    letter-spacing: 0.06em;
-}
-
-/* ==================== FLOATING VOLCANIC EMBERS ==================== */
-@keyframes emberFloat {
-    0% {
-        transform: translateY(100vh) translateX(0) scale(0.6);
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.95;
-    }
-    85% {
-        opacity: 0.8;
-    }
-    100% {
-        transform: translateY(-20vh) translateX(40px) scale(1.3);
-        opacity: 0;
-    }
-}
-.ember-particle {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(circle, #fef08a 20%, #f97316 60%, #dc2626 100%);
-    box-shadow: 0 0 10px #f59e0b, 0 0 20px #ef4444;
-    animation: emberFloat linear infinite;
-}
-
-/* ==================== BEAST SELECTION SCREEN STYLES (IMAGE 2 MATCH) ==================== */
-.beast-header-title {
-    font-family: 'Cinzel Decorative', serif;
-    font-weight: 900;
-    letter-spacing: 0.15em;
-    background: linear-gradient(180deg, #ffffff 0%, #fef08a 25%, #f59e0b 60%, #ea580c 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px rgba(245, 158, 11, 0.8));
-}
-
-.beast-underline-bar {
-    height: 3px;
-    background: linear-gradient(90deg, transparent 0%, #f59e0b 25%, #ea580c 50%, #f59e0b 75%, transparent 100%);
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
-}
-
-/* ==================== HIGH-FIDELITY CHARACTER SELECT REDESIGN ==================== */
-.character-select-stage-bg {
-    background-color: #0c0a09;
-    background-image: url('../assets/mockups/character_select_clean_bg.jpg');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-.beast-grid-vine-overlay {
-    position: absolute;
-    inset: -12px;
-    background-image: url('../assets/ui/beast_grid_frame.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    z-index: 25;
-}
-
-.select-your-beast-header-img {
-    height: 52px;
-    width: auto;
-    max-width: 480px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.8)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
-}
-
-@media (min-width: 640px) {
-    .select-your-beast-header-img {
-        height: 60px;
-    }
-}
-
-/* Grille de bêtes encadrée de pierre et lianes */
-.beast-grid-frame {
-    background: linear-gradient(150deg, rgba(24, 21, 19, 0.96) 0%, rgba(14, 12, 11, 0.98) 100%);
-    border: 3.5px solid #57524b;
-    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.1), inset 0 -4px 8px rgba(0, 0, 0, 0.95), 0 16px 40px rgba(0, 0, 0, 0.98);
-    position: relative;
-    border-radius: 0.85rem;
-}
-
-/* Carte carrée individuelle de dinosaure (Image 2) */
-.beast-card {
-    aspect-ratio: 1 / 1;
-    background: linear-gradient(160deg, #2a2623 0%, #171514 60%, #0d0c0b 100%);
-    border: 2px solid #44403c;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.85);
-    border-radius: 0.45rem;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.beast-card:hover {
-    border-color: #f59e0b;
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.3);
-    z-index: 10;
-}
-
-/* Sélection Joueur 1 (Neon Electric Blue) */
-.beast-card.selected-p1 {
-    border: 2.5px solid #38bdf8 !important;
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.95), inset 0 0 12px rgba(56, 189, 248, 0.5) !important;
-    transform: scale(1.05);
-    z-index: 15;
-}
-/* Sélection Joueur 2 (Fiery Crimson Red) */
-.beast-card.selected-p2 {
-    border: 2.5px solid #ef4444 !important;
-    box-shadow: 0 0 24px rgba(239, 68, 68, 0.95), inset 0 0 12px rgba(239, 68, 68, 0.5) !important;
-    transform: scale(1.05);
-    z-index: 15;
-}
-/* Sélection Commune P1 et P2 */
-.beast-card.selected-p1.selected-p2 {
-    border: 2.5px solid #f59e0b !important;
-    box-shadow: 0 0 24px rgba(245, 158, 11, 0.95), 0 0 14px rgba(56, 189, 248, 0.8), 0 0 14px rgba(239, 68, 68, 0.8) !important;
-    transform: scale(1.06);
-    z-index: 18;
-}
-
-/* Badge de drapeau P1 / P2 */
-.p1-flag-badge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: #0284c7;
-    color: #ffffff;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.65rem;
-    padding: 0.1rem 0.45rem;
-    border-bottom-right-radius: 0.35rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px #38bdf8;
-    z-index: 20;
-}
-.p2-flag-badge {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #dc2626;
-    color: #ffffff;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.65rem;
-    padding: 0.1rem 0.45rem;
-    border-bottom-left-radius: 0.35rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px #ef4444;
-    z-index: 20;
-}
-
-/* Nom de la bête sous le portrait */
-.beast-name-plaque {
-    width: 100%;
-    background: linear-gradient(180deg, rgba(28, 25, 23, 0.9) 0%, rgba(12, 10, 9, 0.98) 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 0.15rem 0.1rem;
-    text-align: center;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 0.6rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #f5f5f4;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    z-index: 10;
-}
-
-/* Trough pour les jauges de statistiques (Image 2) */
-.stat-slot-trough {
-    background: #141211;
-    border: 1.5px solid #44403c;
-    border-radius: 0.25rem;
-    height: 0.75rem;
-    padding: 1.5px;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95), 0 1px 1px rgba(255, 255, 255, 0.1);
-    position: relative;
-    overflow: hidden;
-}
-
-.beast-stat-plaque {
-    background-color: #171513;
-    background-image: url('../assets/ui/stat_plaque_frame.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    border-radius: 0.75rem;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.95), inset 0 1px 2px rgba(255, 255, 255, 0.12);
-    position: relative;
-}
-.stat-bar-cyan {
-    height: 100%;
-    border-radius: 0.15rem;
-    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 70%, #bae6fd 100%);
-    box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
-    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.stat-bar-fire {
-    height: 100%;
-    border-radius: 0.15rem;
-    background: linear-gradient(90deg, #c2410c 0%, #f97316 70%, #fef08a 100%);
-    box-shadow: 0 0 8px rgba(249, 115, 22, 0.75);
-    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.stat-bar-red {
-    height: 100%;
-    border-radius: 0.15rem;
-    background: linear-gradient(90deg, #991b1b 0%, #ef4444 70%, #fca5a5 100%);
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
-    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Socle d'autel préhistorique sous la 3D */
-.pedestal-rock-base {
-    background: radial-gradient(ellipse at center, #353844 0%, #1e2028 60%, #0d0e13 100%);
-    border: 2px solid #57524c;
-    border-radius: 50%;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.2);
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-/* ==================== ARENA CHOOSER REDESIGN (MATCHING CONCEPT ART) ==================== */
-.arena-screen-bg {
-    background: radial-gradient(circle at 10% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 90% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-                radial-gradient(ellipse at 50% 90%, rgba(30, 25, 20, 0.95) 0%, rgba(12, 10, 9, 0.99) 75%),
-                #09090b;
-}
-
-.arena-header-title {
-    font-family: 'Cinzel Decorative', serif;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    background: linear-gradient(180deg, #fef3c7 0%, #f59e0b 45%, #b45309 85%, #78350f 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 24px rgba(245, 158, 11, 0.7));
-}
-
-.arena-stone-underline {
-    height: 4px;
-    background: linear-gradient(90deg, transparent 0%, #78716c 20%, #44403c 50%, #78716c 80%, transparent 100%);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 -1px 1px rgba(255, 255, 255, 0.1);
-    position: relative;
-}
-
-.arena-carousel-card {
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    transform-style: preserve-3d;
-    background: #0c0a09;
-    border: 2px solid #44403c;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-}
-
-.arena-carousel-card.active {
-    border-color: #f59e0b !important;
-    box-shadow: 0 0 35px rgba(245, 158, 11, 0.85), inset 0 0 20px rgba(245, 158, 11, 0.35), 0 16px 36px rgba(0, 0, 0, 0.98) !important;
-    transform: scale(1.06) translateY(-4px) !important;
-    z-index: 20;
-}
-
-.arena-carousel-card.inactive {
-    opacity: 0.6;
-    transform: scale(0.92) translateY(4px);
-    filter: brightness(0.75) contrast(0.95);
-    border-color: #292524 !important;
-}
-.arena-carousel-card.inactive:hover {
-    opacity: 0.9;
-    transform: scale(0.96) translateY(0);
-    filter: brightness(0.95);
-    border-color: #78716c !important;
-}
-
-.arena-hazard-badge {
-    background: linear-gradient(150deg, rgba(41, 37, 36, 0.95) 0%, rgba(28, 25, 23, 0.98) 100%);
-    border: 2px solid #57534e;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-    transition: all 0.2s ease;
-}
-.arena-hazard-badge:hover {
-    border-color: #f59e0b;
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
-}
-
-.arena-portal-frame {
-    background: linear-gradient(160deg, #1c1917 0%, #0c0a09 100%);
-    border: 3.5px solid #44403c;
-    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.1), inset -2px -2px 5px rgba(0, 0, 0, 0.95), 0 12px 36px rgba(0, 0, 0, 0.95);
-}
-
-.arena-plinth-tag {
-    background: linear-gradient(180deg, #292524 0%, #141211 100%);
-    border: 1.5px solid #57534e;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.15);
-}
-
-.arena-bottom-slab {
-    background: linear-gradient(180deg, #292524 0%, #1c1917 40%, #0c0a09 100%);
-    border-top: 3px solid #57534e;
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.15);
-}
-
-/* ============================================================================
- * HIGH-FIDELITY PREHISTORIC MOCKUP STYLING (MOCKUPS 1, 2, 3, 4)
- * ============================================================================ */
-
-/* 1. BONE-JOINTED STONE SLABS (MAIN MENU MOCKUP 1) */
+/* ==================== MAIN MENU PNG SLABS & STAGE ==================== */
 .main-menu-stage-bg {
     background-color: #0c0a09;
     background-image: url('../assets/mockups/main_menu_clean_bg.png');
@@ -730,21 +746,6 @@ canvas {
     overflow: hidden;
 }
 
-/* Screen Border Frame Overlay */
-.prehistoric-frame-overlay {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('../assets/ui/prehistoric_frame.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    z-index: 25;
-}
-
-/* High-Fidelity Prehistoric Chiseled Stone Slab Buttons */
 .bone-joint-slab {
     position: relative;
     background-image: url('../assets/ui/stone_slab_normal.png');
@@ -754,15 +755,15 @@ canvas {
     border: none;
     box-shadow: none;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
-    color: #e5e5e5;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
+    color: #e7e5e4;
+    font-family: 'Cinzel', serif;
     font-weight: 900;
-    font-size: clamp(0.72rem, 1.05vw, 0.92rem);
-    letter-spacing: 0.12em;
+    font-size: clamp(0.76rem, 1.02vw, 0.92rem);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     text-shadow: 0 2px 4px #000, 0 1px 1px rgba(0, 0, 0, 0.9);
     white-space: nowrap;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease, color 0.15s ease;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, color 0.15s ease;
     cursor: pointer;
     min-height: 48px;
     height: 52px;
@@ -777,7 +778,6 @@ canvas {
     .bone-joint-slab {
         height: 54px;
         min-height: 50px;
-        letter-spacing: 0.13em;
     }
 }
 
@@ -786,7 +786,7 @@ canvas {
     filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.85)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.95));
     transform: translateX(8px) scale(1.025);
     color: #fffbeb;
-    text-shadow: 0 0 14px rgba(254, 240, 138, 0.95), 0 2px 4px #000, 0 0 26px rgba(245, 158, 11, 0.85);
+    text-shadow: 0 0 14px rgba(254, 240, 138, 0.95), 0 2px 4px #000, 0 0 24px rgba(245, 158, 11, 0.85);
 }
 
 .bone-joint-slab.active,
@@ -796,13 +796,12 @@ canvas {
     background-repeat: no-repeat !important;
     background-color: transparent !important;
     border: none !important;
-    filter: drop-shadow(0 0 26px rgba(245, 158, 11, 0.95)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.98)) !important;
+    filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.95)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.98)) !important;
     transform: translateX(10px) scale(1.03) !important;
     color: #fffbeb !important;
-    text-shadow: 0 0 16px rgba(254, 240, 138, 1), 0 2px 4px #000, 0 0 30px rgba(245, 158, 11, 0.9) !important;
+    text-shadow: 0 0 16px rgba(254, 240, 138, 1), 0 2px 4px #000, 0 0 28px rgba(245, 158, 11, 0.9) !important;
 }
 
-/* 2. TITRE GÉANT DU LOGO EN ROCHE GRAVÉE (PRIMAL CLASH) */
 .primal-clash-logo-container {
     position: relative;
     display: flex;
@@ -816,11 +815,11 @@ canvas {
 
 @keyframes magmaBreathe {
     0%, 100% {
-        filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(245, 158, 11, 0.45));
+        filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(245, 158, 11, 0.45));
         transform: translateY(0) scale(1);
     }
     50% {
-        filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 45px rgba(234, 88, 12, 0.8));
+        filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 42px rgba(234, 88, 12, 0.78));
         transform: translateY(-4px) scale(1.02);
     }
 }
@@ -833,7 +832,6 @@ canvas {
     pointer-events: none;
 }
 
-/* Embers Canvas */
 #mainMenuCanvas {
     position: absolute;
     inset: 0;
@@ -842,20 +840,106 @@ canvas {
     pointer-events: none;
 }
 
-.bone-knuckle-left, .bone-knuckle-right {
-    display: none;
+/* ==================== ARENA CHOOSER ==================== */
+.arena-screen-bg {
+    background: radial-gradient(circle at 10% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 90%, rgba(28, 23, 19, 0.95) 0%, rgba(12, 10, 9, 0.99) 75%),
+                #090807;
 }
 
-/* 3. PARCHMENT WORLD MAP POUR LE MODE CAMPAGNE (MOCKUP 4) */
+.arena-header-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    background: linear-gradient(180deg, #fef3c7 0%, #f59e0b 45%, #b45309 85%, #78350f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 20px rgba(245, 158, 11, 0.65));
+}
+
+.beast-header-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    background: linear-gradient(180deg, #ffffff 0%, #fef08a 25%, #f59e0b 60%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px rgba(245, 158, 11, 0.8));
+}
+
+.arena-carousel-card {
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+    background: #0c0a09;
+    border: 2px solid #443d37;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.arena-carousel-card.active {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.85), inset 0 0 18px rgba(245, 158, 11, 0.35), 0 16px 36px rgba(0, 0, 0, 0.98) !important;
+    transform: scale(1.06) translateY(-4px) !important;
+    z-index: 20;
+}
+
+.arena-carousel-card.inactive {
+    opacity: 0.62;
+    transform: scale(0.92) translateY(4px);
+    filter: brightness(0.75) contrast(0.95);
+    border-color: #2c2723 !important;
+}
+.arena-carousel-card.inactive:hover {
+    opacity: 0.92;
+    transform: scale(0.96) translateY(0);
+    filter: brightness(0.95);
+    border-color: #786e64 !important;
+}
+
+.arena-hazard-badge {
+    background-color: #161311;
+    background-image: url('../assets/ui/stat_plaque_frame.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1.5px solid #575049;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    transition: all 0.18s ease;
+}
+.arena-hazard-badge:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    transform: translateY(-2px);
+}
+
+.arena-portal-frame {
+    background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
+    border: 2px solid #575049;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.92), 0 14px 36px rgba(0, 0, 0, 0.95);
+}
+
+.arena-plinth-tag {
+    background-image: url('../assets/ui/stone_label_slab.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
+}
+
+.arena-bottom-slab {
+    background: linear-gradient(180deg, rgba(28, 24, 21, 0.92) 0%, rgba(12, 10, 9, 0.98) 100%);
+    border-top: 2px solid #575049;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== CAMPAIGN PARCHMENT WORLD MAP ==================== */
 .parchment-map-bg {
-    background: radial-gradient(circle at 50% 50%, #453729 0%, #291e16 60%, #140d09 100%),
-                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 2px, transparent 2px, transparent 4px);
-    border: 3.5px solid #785838;
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9), 0 16px 40px rgba(0, 0, 0, 0.95);
-    border-radius: 1.25rem;
+    background: radial-gradient(circle at 50% 50%, #453729 0%, #291e16 60%, #140d09 100%);
+    border: 3px solid #6e5236;
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.9), 0 16px 40px rgba(0, 0, 0, 0.95);
+    border-radius: 1rem;
     position: relative;
     overflow: hidden;
 }
+
 .parchment-texture-overlay {
     position: absolute;
     inset: 0;
@@ -864,58 +948,33 @@ canvas {
     pointer-events: none;
 }
 
-/* Nœud d'étape géologique sur la carte temporelle */
+/* Preserve translate(-50%, -50%) on base/hover/active so era nodes never shift off path */
 .period-timeline-node {
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     background: linear-gradient(160deg, #2a221b 0%, #15100c 100%);
     border: 2px solid #63503f;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
     cursor: pointer;
+    transform: translate(-50%, -50%);
 }
 .period-timeline-node:hover {
     border-color: #f59e0b;
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.3);
-    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%) scale(1.08);
     z-index: 30;
 }
 .period-timeline-node.active {
     border: 2.5px solid #f59e0b !important;
-    box-shadow: 0 0 28px rgba(245, 158, 11, 0.95), inset 0 0 12px rgba(245, 158, 11, 0.5) !important;
-    transform: scale(1.12) translateY(-3px);
+    box-shadow: 0 0 26px rgba(245, 158, 11, 0.95), inset 0 0 12px rgba(245, 158, 11, 0.45) !important;
+    transform: translate(-50%, -50%) scale(1.13);
     z-index: 35;
 }
 .period-timeline-node.locked {
-    opacity: 0.65;
-    filter: grayscale(0.8);
-    cursor: not-allowed;
+    opacity: 0.68;
+    filter: grayscale(0.75);
 }
 
-/* 4. BADGES DE RISQUE D'ARÈNE (MOCKUP 3) */
-.hazard-badge-lava {
-    background: linear-gradient(135deg, rgba(154, 52, 18, 0.9) 0%, rgba(69, 10, 10, 0.95) 100%);
-    border: 1.5px solid #f97316;
-    box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
-}
-.hazard-badge-debris {
-    background: linear-gradient(135deg, rgba(68, 64, 60, 0.9) 0%, rgba(28, 25, 23, 0.95) 100%);
-    border: 1.5px solid #a8a29e;
-    box-shadow: 0 0 10px rgba(168, 162, 158, 0.3);
-}
-
-/* 5. CADRE DE GRILLE DES COMBATTANTS AVEC LIANES & BORDURES NÉON (MOCKUP 2) */
-.roster-vine-frame {
-    background: linear-gradient(180deg, #1c1815 0%, #0e0c0a 100%);
-    border: 3.5px solid #443c35;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 10px 30px rgba(0, 0, 0, 0.95);
-    position: relative;
-}
-.beast-locked-slot {
-    background: linear-gradient(150deg, #171513 0%, #0c0a09 100%);
-    border: 1.5px solid #2e2823;
-    opacity: 0.75;
-}
-
-/* 6. OVERHAULED PREHISTORIC SETTINGS / OPTIONS SCREEN (MOCKUP ACCURATE) */
+/* ==================== RESPONSIVE SETTINGS / OPTIONS MODAL ==================== */
 .settings-stage-overlay {
     position: fixed;
     inset: 0;
@@ -930,71 +989,102 @@ canvas {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 16px;
     overflow: hidden;
     user-select: none;
 }
 
-/* 16:9 Proportional Canvas Wrapper for Perfect Alignment */
+.settings-stage-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(12, 10, 9, 0.55) 0%, rgba(5, 4, 3, 0.86) 100%);
+    pointer-events: none;
+}
+
 .settings-stage-wrapper {
     position: relative;
-    width: 100%;
-    height: 100%;
-    max-width: 177.78vh; /* 16:9 ratio */
-    max-height: 56.25vw;
+    z-index: 20;
+    width: min(94vw, 880px);
+    height: min(90vh, 690px);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    justify-content: space-between;
+    gap: 10px;
+    overflow: visible;
 }
 
 @keyframes options-plaque-pulse {
     0%, 100% {
-        filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.65)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+        filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.6)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
     }
     50% {
-        filter: drop-shadow(0 0 24px rgba(249, 115, 22, 0.9)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.98));
+        filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.85)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.98));
     }
 }
 
-.options-title-img {
-    height: 9.8%;
-    max-height: 68px;
-    width: auto;
-    object-fit: contain;
-    animation: options-plaque-pulse 4s ease-in-out infinite;
-    pointer-events: none;
-}
-
-/* Header placement */
 .settings-header-box {
-    position: absolute;
-    top: 2.2%;
-    left: 0;
-    right: 0;
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
     z-index: 25;
 }
 
-/* Tabs Bar */
-.settings-tabs-row {
+.settings-close-btn {
     position: absolute;
-    left: 10.2%;
-    width: 57.5%;
-    top: 17.8%;
-    height: 8.5%;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-image: url('../assets/ui/stone_label_slab.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    color: #fef08a;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+    transition: all 0.16s ease;
+}
+
+.settings-close-btn:hover {
+    border-color: #ef4444;
+    color: #fee2e2;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+}
+
+.settings-main-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-tabs-row {
+    width: 100%;
+    padding: 0 18px;
+    height: 46px;
     display: flex;
     align-items: flex-end;
     justify-content: flex-start;
-    gap: 5px;
+    gap: 6px;
+    flex-shrink: 0;
     z-index: 20;
 }
 
 .settings-tab-btn {
-    height: 78%;
-    min-width: 110px;
+    height: 38px;
     flex: 1;
-    max-width: 25%;
+    max-width: 190px;
     padding: 0 12px;
     display: flex;
     align-items: center;
@@ -1002,11 +1092,12 @@ canvas {
     background-image: url('../assets/ui/settings_tab_normal.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.8rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
     letter-spacing: 0.1em;
-    color: #a1a1aa;
+    text-transform: uppercase;
+    color: #a8a29e;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
     cursor: pointer;
     transition: transform 0.15s ease, filter 0.15s ease, color 0.15s ease;
@@ -1017,80 +1108,73 @@ canvas {
 .settings-tab-btn:hover {
     transform: translateY(-2px);
     filter: brightness(1.18);
-    color: #e4e4e7;
+    color: #f5f5f4;
 }
 
 .settings-tab-btn.active {
-    height: 100%;
+    height: 46px;
     margin-bottom: -3px;
     background-image: url('../assets/ui/settings_tab_active.png');
     background-size: 100% 100%;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: #fed7aa;
     text-shadow: 0 0 12px rgba(249, 115, 22, 0.95), 0 2px 4px rgba(0, 0, 0, 0.98);
-    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.75));
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.72));
     transform: translateY(-1px);
     z-index: 2;
 }
 
-/* Monolith Stone Slab Panel Container */
 .settings-stone-slab-panel {
-    position: absolute;
-    left: 8.8%;
-    width: 59.8%;
-    top: 25.2%;
-    height: 61.8%;
-    background-image: url('../assets/ui/settings_main_slab.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    padding: 24px 32px 20px 26px;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
+    border-radius: 12px;
+    padding: 24px 30px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.92));
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.94));
     z-index: 15;
 }
 
-/* Stone Slab Container for Rows */
 .settings-rows-container {
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-evenly;
+    gap: 8px;
 }
 
-/* Individual Settings Row */
 .settings-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 18px;
     width: 100%;
-    height: 15.5%;
+    min-height: 44px;
 }
 
-/* Stone Label Slab (Left side) */
 .settings-label-slab {
     background-image: url('../assets/ui/stone_label_slab.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    width: clamp(180px, 34%, 220px);
-    height: 100%;
-    max-height: 44px;
+    width: clamp(190px, 34%, 250px);
+    height: 42px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 0 18px;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: clamp(0.64rem, 0.92vw, 0.75rem);
+    padding: 0 16px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.68rem, 0.9vw, 0.8rem);
     letter-spacing: 0.06em;
     white-space: nowrap;
-    color: #e4e4e7;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
+    color: #e7e5e4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
     cursor: default;
     transition: filter 0.15s ease, color 0.15s ease;
 }
@@ -1100,7 +1184,6 @@ canvas {
     color: #fef08a;
 }
 
-/* Controls Area (Right side) */
 .settings-control-area {
     flex: 1;
     height: 100%;
@@ -1115,7 +1198,7 @@ canvas {
 .bone-slider-wrapper {
     flex: 1;
     position: relative;
-    height: 38px;
+    height: 36px;
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -1127,7 +1210,7 @@ canvas {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     width: 100%;
-    height: 34px;
+    height: 32px;
     position: relative;
 }
 
@@ -1144,8 +1227,8 @@ canvas {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 32px;
-    height: 48px;
+    width: 30px;
+    height: 44px;
     background-image: url('../assets/ui/slider_thumb_claw.png');
     background-size: contain;
     background-repeat: no-repeat;
@@ -1153,7 +1236,6 @@ canvas {
     filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
     pointer-events: none;
     z-index: 2;
-    transition: transform 0.05s ease;
 }
 
 .bone-slider-thumb-bone {
@@ -1166,34 +1248,33 @@ canvas {
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.72)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.95));
     pointer-events: none;
     z-index: 2;
-    transition: transform 0.05s ease;
 }
 
 .bone-slider-pct {
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.95rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
     color: #fef08a;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(245, 158, 11, 0.6);
-    min-width: 48px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(245, 158, 11, 0.55);
+    min-width: 46px;
     text-align: right;
     flex-shrink: 0;
 }
 
-/* Display Mode Toggle (Fullscreen / Windowed) */
+/* Display Mode Toggle */
 .toggle-mode-bar {
     background-image: url('../assets/ui/toggle_display_mode_bar.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
     width: 100%;
-    height: 40px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px;
+    padding: 0 12px;
     cursor: pointer;
     position: relative;
     transition: filter 0.15s ease;
@@ -1206,13 +1287,13 @@ canvas {
 .toggle-mode-label {
     flex: 1;
     text-align: center;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.72rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.74rem;
     letter-spacing: 0.06em;
-    color: #a1a1aa;
+    color: #a8a29e;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
-    transition: color 0.15s ease, text-shadow 0.15s ease;
+    transition: color 0.15s ease;
 }
 
 .toggle-mode-label.active {
@@ -1244,8 +1325,8 @@ canvas {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     background-image: url('../assets/ui/toggle_mode_knob.png');
     background-size: contain;
     background-repeat: no-repeat;
@@ -1262,7 +1343,7 @@ canvas {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     width: 196px;
-    height: 42px;
+    height: 40px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -1282,9 +1363,9 @@ canvas {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.8rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
     border-radius: 6px;
     transition: all 0.15s ease;
     border: none;
@@ -1302,11 +1383,11 @@ canvas {
 .toggle-onoff-btn.inactive {
     background-image: url('../assets/ui/toggle_btn_inactive.png');
     background-size: 100% 100%;
-    color: #71717a;
+    color: #78716c;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
-/* 4-way GFX selector */
+/* Segmented Pickers (GFX, AI, Touch Controls) */
 .gfx-segmented-picker {
     display: flex;
     align-items: center;
@@ -1321,9 +1402,9 @@ canvas {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.72rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.74rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     text-align: center;
@@ -1331,16 +1412,16 @@ canvas {
     background-image: url('../assets/ui/toggle_btn_inactive.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    color: #a1a1aa;
+    color: #a8a29e;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
-    border: 1px solid #3f3f46;
+    border: 1px solid #443d37;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .gfx-segment-btn:hover {
-    color: #f4f4f5;
-    border-color: #71717a;
+    color: #f5f5f4;
+    border-color: #78716c;
     filter: brightness(1.15);
 }
 
@@ -1353,91 +1434,50 @@ canvas {
     text-shadow: 0 0 10px rgba(251, 146, 60, 0.95), 0 2px 4px rgba(0, 0, 0, 0.95);
 }
 
-/* Footer Navigation Bar */
 .settings-footer-row {
-    position: absolute;
-    bottom: 3.2%;
-    left: 0;
-    right: 0;
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(22, 18, 15, 0.88) 0%, rgba(10, 9, 8, 0.96) 100%);
+    border: 1px solid #443d37;
+    flex-shrink: 0;
     z-index: 25;
 }
 
 .settings-prompt-text {
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.84rem;
-    letter-spacing: 0.12em;
-    color: #e4e4e7;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.8);
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: #e7e5e4;
     display: flex;
     align-items: center;
-    gap: 8px;
-    justify-content: center;
-}
-
-.settings-btn-prompt {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.settings-btn-prompt:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-1px);
-}
-
-.glyph-badge {
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.88rem;
-    padding: 0 2px;
-}
-
-.glyph-badge-a {
-    color: #4ade80;
-    text-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 1px 2px #000;
-}
-
-.glyph-badge-b {
-    color: #f87171;
-    text-shadow: 0 0 8px rgba(248, 113, 113, 0.8), 0 1px 2px #000;
-}
-
-.glyph-badge-x {
-    color: #60a5fa;
-    text-shadow: 0 0 8px rgba(96, 165, 250, 0.8), 0 1px 2px #000;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .settings-version-tag {
-    position: absolute;
-    right: 3.5%;
-    bottom: 3.2%;
     font-family: 'Chakra Petch', sans-serif;
     font-weight: 700;
-    font-size: 0.74rem;
-    color: #71717a;
+    font-size: 0.72rem;
+    color: #a8a29e;
     letter-spacing: 0.05em;
     pointer-events: none;
-    z-index: 25;
 }
 
-/* ==================== 7. REDESIGNED PREHISTORIC PAUSE MENU ==================== */
+/* ==================== PAUSE MENU ==================== */
 .pause-stage-overlay {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
     z-index: 90;
-    background: radial-gradient(circle at center, rgba(14, 11, 9, 0.90) 0%, rgba(4, 3, 2, 0.97) 100%);
-    backdrop-filter: blur(10px) brightness(0.65) saturate(1.2);
-    -webkit-backdrop-filter: blur(10px) brightness(0.65) saturate(1.2);
+    background: radial-gradient(circle at center, rgba(16, 13, 10, 0.9) 0%, rgba(5, 4, 3, 0.97) 100%);
+    backdrop-filter: blur(10px) brightness(0.7);
+    -webkit-backdrop-filter: blur(10px) brightness(0.7);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1459,31 +1499,22 @@ canvas {
     position: relative;
     z-index: 20;
     width: 100%;
-    max-width: 530px;
+    max-width: 520px;
     background: #14110e url('../assets/ui/settings_main_slab.png') no-repeat center / 100% 100%;
-    border-radius: 18px;
-    border: 2px solid rgba(245, 158, 11, 0.55);
-    box-shadow: 
-        inset 0 0 50px rgba(0, 0, 0, 0.95),
-        0 24px 60px rgba(0, 0, 0, 0.98),
-        0 0 40px rgba(245, 158, 11, 0.28);
+    border-radius: 16px;
+    border: 2px solid rgba(245, 158, 11, 0.5);
+    box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.95), 0 24px 60px rgba(0, 0, 0, 0.98), 0 0 36px rgba(245, 158, 11, 0.24);
     padding: 16px 24px 14px 24px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     overflow: hidden;
-    animation: pauseCardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: pauseCardEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes pauseCardEnter {
-    0% {
-        opacity: 0;
-        transform: scale(0.92) translateY(12px);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+    0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .pause-logo-watermark {
@@ -1491,13 +1522,11 @@ canvas {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 400px;
-    max-width: 82%;
-    opacity: 0.09;
+    width: 360px;
+    max-width: 80%;
+    opacity: 0.07;
     pointer-events: none;
     z-index: 1;
-    filter: drop-shadow(0 0 25px rgba(245, 158, 11, 0.4));
-    animation: magmaBreathe 5s ease-in-out infinite;
 }
 
 .pause-header-box {
@@ -1506,90 +1535,46 @@ canvas {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 2px;
-}
-
-.pause-title-plaque-wrapper {
-    position: relative;
-    width: 340px;
-    height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: options-plaque-pulse 4s ease-in-out infinite;
-}
-
-.pause-title-plaque-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-}
-
-.pause-title-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-top: 3px;
-}
-
-.pause-title-text {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 1.85rem;
-    font-weight: 900;
-    letter-spacing: 0.18em;
-    background: linear-gradient(180deg, #fffbeb 0%, #fef08a 35%, #f59e0b 70%, #d97706 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.95)) drop-shadow(0 2px 4px #000);
-    margin: 0;
-    line-height: 1.05;
-}
-
-.pause-subtitle-text {
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 0.64rem;
-    font-weight: 800;
-    letter-spacing: 0.26em;
-    color: #fde047;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px rgba(245, 158, 11, 0.9), 0 1px 2px #000;
 }
 
 .pause-close-btn {
     position: absolute;
-    top: 14px;
-    right: 18px;
+    top: 4px;
+    right: 0;
     z-index: 25;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 8px;
     background-image: url('../assets/ui/stone_label_slab.png');
-    background-size: cover;
-    background-position: center;
-    border: 1.5px solid rgba(245, 158, 11, 0.6);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
     color: #fef08a;
-    font-size: 1.05rem;
-    font-weight: 900;
+    font-size: 1rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(0, 0, 0, 0.6);
-    transition: all 0.18s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+    transition: all 0.16s ease;
 }
 
 .pause-close-btn:hover {
     border-color: #ef4444;
     color: #fee2e2;
     transform: scale(1.08);
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.85);
+}
+
+.pause-quick-tools {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .pause-options-list {
@@ -1597,7 +1582,7 @@ canvas {
     z-index: 15;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .pause-bone-btn {
@@ -1605,7 +1590,7 @@ canvas {
     width: 100%;
     min-height: 44px;
     height: 46px;
-    padding: 0 26px 0 28px;
+    padding: 0 24px 0 26px;
     background-image: url('../assets/ui/stone_slab_normal.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -1624,49 +1609,51 @@ canvas {
 
 .pause-bone-btn:hover {
     background-image: url('../assets/ui/stone_slab_active.png') !important;
-    filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.9)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) !important;
+    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.88)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) !important;
     transform: translateX(4px) scale(1.02);
 }
 
 .pause-bone-btn.active {
     background-image: url('../assets/ui/stone_slab_active.png') !important;
-    filter: drop-shadow(0 0 26px rgba(245, 158, 11, 0.98)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.98)) !important;
-    transform: translateX(6px) scale(1.028) !important;
+    filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.95)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.98)) !important;
+    transform: translateX(6px) scale(1.025) !important;
 }
 
 .pause-bone-btn-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     pointer-events: none;
 }
 
 .pause-bone-btn-icon {
-    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
 }
 
 .pause-bone-btn-label {
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.76rem, 0.96vw, 0.88rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #e5e5e5;
-    text-shadow: 0 2px 4px #000, 0 1px 1px rgba(0, 0, 0, 0.9);
+    color: #e7e5e4;
+    text-shadow: 0 2px 4px #000;
     transition: color 0.15s ease, text-shadow 0.15s ease;
 }
 
 .pause-bone-btn:hover .pause-bone-btn-label,
 .pause-bone-btn.active .pause-bone-btn-label {
     color: #fffbeb !important;
-    text-shadow: 0 0 14px rgba(254, 240, 138, 1), 0 2px 4px #000, 0 0 22px rgba(245, 158, 11, 0.9) !important;
+    text-shadow: 0 0 12px rgba(254, 240, 138, 0.95), 0 2px 4px #000 !important;
 }
 
 .pause-bone-btn-right {
     font-family: 'Chakra Petch', sans-serif;
-    font-weight: 800;
-    font-size: 0.72rem;
+    font-weight: 700;
+    font-size: 0.7rem;
     letter-spacing: 0.05em;
     pointer-events: none;
 }
@@ -1674,7 +1661,7 @@ canvas {
 .pause-footer-bar {
     position: relative;
     z-index: 15;
-    margin-top: 4px;
+    margin-top: 2px;
     padding-top: 10px;
     border-top: 1px solid rgba(245, 158, 11, 0.25);
     display: flex;
@@ -1682,42 +1669,26 @@ canvas {
     justify-content: space-between;
     font-family: 'Chakra Petch', sans-serif;
     font-size: 0.72rem;
-    color: #a1a1aa;
-    user-select: none;
-}
-
-.pause-footer-prompts {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-weight: 700;
-}
-
-.pause-footer-prompt-item {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    color: #a8a29e;
 }
 
 .pause-footer-version {
     font-weight: 700;
     font-size: 0.68rem;
-    color: #71717a;
+    color: #78716c;
     letter-spacing: 0.05em;
 }
 
-/* Audio on/off toggle capsule in pause menu */
 .pause-audio-capsule {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 2px;
     background-image: url('../assets/ui/toggle_container.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    padding: 2px;
-    height: 26px;
-    width: 82px;
+    padding: 2px 4px;
+    height: 24px;
+    width: 72px;
     border-radius: 6px;
     pointer-events: none;
 }
@@ -1727,16 +1698,15 @@ canvas {
     height: 100%;
     border: none;
     border-radius: 4px;
-    font-family: 'Cinzel Decorative', 'Chakra Petch', sans-serif;
-    font-weight: 900;
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #71717a;
+    color: #78716c;
     background: transparent;
-    transition: all 0.15s ease;
 }
 
 .pause-capsule-btn.active {
@@ -1745,19 +1715,16 @@ canvas {
     background-repeat: no-repeat;
     color: #fef08a;
     text-shadow: 0 0 8px rgba(245, 158, 11, 0.9), 0 1px 2px #000;
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8));
 }
 
 .pause-capsule-btn.inactive {
     background-image: url('../assets/ui/toggle_btn_inactive.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    color: #52525b;
+    color: #57534e;
 }
 
-/* ==================== 8. PHASE 4: SUPER FLASH, EXTINCTION FINISH, GUARD & COMBO HUD ==================== */
-
-/* Guard Stamina Mini-Bar (Cyan normal -> Glowing Crimson Pulse when < 30%) */
+/* ==================== SUPER FLASH, EXTINCTION FINISH, GUARD & COMBO HUD ==================== */
 .guard-bar-fill {
     background: linear-gradient(90deg, #0284c7 0%, #38bdf8 65%, #bae6fd 100%);
     box-shadow: 0 0 8px rgba(56, 189, 248, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.75);
@@ -1779,7 +1746,6 @@ canvas {
     animation: guardLowPulse 0.52s infinite ease-in-out;
 }
 
-/* Combo Total Damage Sub-Line Badge */
 .combo-dmg-badge {
     display: inline-flex;
     align-items: center;
@@ -1789,7 +1755,7 @@ canvas {
     border: 1.5px solid #f59e0b;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9), 0 0 12px rgba(245, 158, 11, 0.55);
     font-family: 'Chakra Petch', sans-serif;
-    font-weight: 900;
+    font-weight: 700;
     font-size: 0.85rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1798,7 +1764,6 @@ canvas {
     transform: skewX(-10deg);
 }
 
-/* Pulsing Gold/Crimson Medallion Corona when Primal Super Ready (Rage >= 100%) */
 @keyframes superMedallionReady {
     0%, 100% {
         border-color: #f59e0b;
@@ -1815,7 +1780,6 @@ canvas {
     animation: superMedallionReady 0.85s infinite ease-in-out;
 }
 
-/* Cinematic Primal Super Flash & Extinction Finish Overlay */
 .super-flash-overlay {
     --super-accent: #ef4444;
     isolation: isolate;
@@ -1840,10 +1804,7 @@ canvas {
     );
     border-top: 3px solid #fef08a;
     border-bottom: 3px solid #f59e0b;
-    box-shadow:
-        0 0 45px rgba(239, 68, 68, 0.85),
-        0 0 90px rgba(245, 158, 11, 0.45),
-        inset 0 0 36px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 0 45px rgba(239, 68, 68, 0.85), 0 0 90px rgba(245, 158, 11, 0.45), inset 0 0 36px rgba(0, 0, 0, 0.75);
     transform: skewY(-2.5deg);
     will-change: transform, opacity, filter;
 }
@@ -1868,10 +1829,7 @@ canvas {
 .super-flash-portrait-frame {
     border: 3px solid #fef08a;
     border-radius: 0.75rem;
-    box-shadow:
-        0 0 24px rgba(245, 158, 11, 0.95),
-        0 0 48px var(--super-accent, #ef4444),
-        inset 0 0 14px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.95), 0 0 48px var(--super-accent, #ef4444), inset 0 0 14px rgba(0, 0, 0, 0.9);
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
     transform: skewY(2.5deg);
 }
@@ -1898,110 +1856,44 @@ canvas {
 }
 
 @keyframes superSlashSlideIn {
-    0% {
-        opacity: 0;
-        transform: translateX(-38%) skewY(-6deg) scaleY(0.25);
-        filter: brightness(2.4);
-    }
-    45% {
-        opacity: 1;
-        transform: translateX(3%) skewY(-2deg) scaleY(1.08);
-        filter: brightness(1.45);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0) skewY(-2.5deg) scaleY(1);
-        filter: brightness(1);
-    }
+    0% { opacity: 0; transform: translateX(-38%) skewY(-6deg) scaleY(0.25); filter: brightness(2.4); }
+    45% { opacity: 1; transform: translateX(3%) skewY(-2deg) scaleY(1.08); filter: brightness(1.45); }
+    100% { opacity: 1; transform: translateX(0) skewY(-2.5deg) scaleY(1); filter: brightness(1); }
 }
 
 @keyframes superSpeedLinesMove {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: 480px 0;
-    }
+    0% { background-position: 0 0; }
+    100% { background-position: 480px 0; }
 }
 
 @keyframes superBackdropFlash {
-    0% {
-        opacity: 0;
-        filter: brightness(2.6);
-    }
-    25% {
-        opacity: 1;
-        filter: brightness(1.4);
-    }
-    100% {
-        opacity: 0.92;
-        filter: brightness(1);
-    }
+    0% { opacity: 0; filter: brightness(2.6); }
+    25% { opacity: 1; filter: brightness(1.4); }
+    100% { opacity: 0.92; filter: brightness(1); }
 }
 
 @keyframes superPortraitPunch {
-    0% {
-        opacity: 0;
-        transform: skewY(2.5deg) scale(1.45) translateX(-24px);
-    }
-    100% {
-        opacity: 1;
-        transform: skewY(2.5deg) scale(1) translateX(0);
-    }
+    0% { opacity: 0; transform: skewY(2.5deg) scale(1.45) translateX(-24px); }
+    100% { opacity: 1; transform: skewY(2.5deg) scale(1) translateX(0); }
 }
 
-.super-flash-active .super-flash-backdrop {
-    animation: superBackdropFlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.super-flash-active .super-flash-backdrop { animation: superBackdropFlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.super-flash-active .super-flash-band { animation: superSlashSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.super-flash-active .super-flash-speedlines { animation: superSpeedLinesMove 0.32s linear infinite; }
+.super-flash-active .super-flash-portrait-frame { animation: superPortraitPunch 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-.super-flash-active .super-flash-band {
-    animation: superSlashSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.super-flash-active .super-flash-speedlines {
-    animation: superSpeedLinesMove 0.32s linear infinite;
-}
-
-.super-flash-active .super-flash-portrait-frame {
-    animation: superPortraitPunch 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Extinction Finish Climax — Golden-Crimson Strobe & Zoom Burst */
 @keyframes extinctionStrobe {
-    0% {
-        background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.9) 0%, rgba(239, 68, 68, 0.8) 55%, rgba(10, 4, 4, 0.92) 100%);
-    }
-    22% {
-        background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.72) 0%, rgba(127, 29, 29, 0.85) 55%, rgba(5, 2, 2, 0.95) 100%);
-    }
-    45% {
-        background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.65) 0%, rgba(185, 28, 28, 0.78) 55%, rgba(8, 3, 3, 0.94) 100%);
-    }
-    100% {
-        background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(153, 27, 27, 0.62) 50%, rgba(5, 2, 2, 0.92) 100%);
-    }
+    0% { background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.9) 0%, rgba(239, 68, 68, 0.8) 55%, rgba(10, 4, 4, 0.92) 100%); }
+    22% { background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.72) 0%, rgba(127, 29, 29, 0.85) 55%, rgba(5, 2, 2, 0.95) 100%); }
+    45% { background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.65) 0%, rgba(185, 28, 28, 0.78) 55%, rgba(8, 3, 3, 0.94) 100%); }
+    100% { background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(153, 27, 27, 0.62) 50%, rgba(5, 2, 2, 0.92) 100%); }
 }
 
 @keyframes extinctionZoomBurst {
-    0% {
-        opacity: 0;
-        transform: scale(1.65) skewY(-5deg);
-        filter: brightness(2.8) saturate(1.8);
-    }
-    35% {
-        opacity: 1;
-        transform: scale(0.96) skewY(-1.8deg);
-        filter: brightness(1.55) saturate(1.45);
-    }
-    65% {
-        transform: scale(1.04) skewY(-2.5deg);
-        filter: brightness(1.25) saturate(1.25);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) skewY(-2.5deg);
-        filter: brightness(1.1) saturate(1.15);
-    }
+    0% { opacity: 0; transform: scale(1.65) skewY(-5deg); filter: brightness(2.8) saturate(1.8); }
+    35% { opacity: 1; transform: scale(0.96) skewY(-1.8deg); filter: brightness(1.55) saturate(1.45); }
+    65% { transform: scale(1.04) skewY(-2.5deg); filter: brightness(1.25) saturate(1.25); }
+    100% { opacity: 1; transform: scale(1) skewY(-2.5deg); filter: brightness(1.1) saturate(1.15); }
 }
 
 @keyframes extinctionBandPulse {
@@ -2017,40 +1909,11 @@ canvas {
     }
 }
 
-.extinction-finish-active .super-flash-backdrop {
-    animation: extinctionStrobe 0.65s ease-out forwards;
-}
-
+.extinction-finish-active .super-flash-backdrop { animation: extinctionStrobe 0.65s ease-out forwards; }
 .extinction-finish-active .super-flash-band {
-    background: linear-gradient(
-        105deg,
-        rgba(24, 6, 6, 0.96) 0%,
-        rgba(185, 28, 28, 0.96) 22%,
-        rgba(245, 158, 11, 0.92) 50%,
-        rgba(185, 28, 28, 0.96) 78%,
-        rgba(24, 6, 6, 0.96) 100%
-    );
+    background: linear-gradient(105deg, rgba(24, 6, 6, 0.96) 0%, rgba(185, 28, 28, 0.96) 22%, rgba(245, 158, 11, 0.92) 50%, rgba(185, 28, 28, 0.96) 78%, rgba(24, 6, 6, 0.96) 100%);
     animation: extinctionZoomBurst 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards, extinctionBandPulse 0.48s 0.36s infinite ease-in-out;
 }
-
-.extinction-finish-active .super-flash-speedlines {
-    opacity: 1;
-    animation: superSpeedLinesMove 0.22s linear infinite;
-}
-
-.extinction-finish-active .super-flash-badge {
-    background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #fef08a 100%);
-    color: #09090b;
-    box-shadow: 0 0 20px rgba(254, 240, 138, 0.95);
-}
-
-.extinction-finish-active .super-flash-portrait-frame {
-    border-color: #ffffff;
-    box-shadow: 0 0 36px rgba(254, 240, 138, 1), 0 0 65px rgba(239, 68, 68, 0.95);
-    animation: superPortraitPunch 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-
-
-
-
+.extinction-finish-active .super-flash-speedlines { opacity: 1; animation: superSpeedLinesMove 0.22s linear infinite; }
+.extinction-finish-active .super-flash-badge { background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #fef08a 100%); color: #09090b; box-shadow: 0 0 20px rgba(254, 240, 138, 0.95); }
+.extinction-finish-active .super-flash-portrait-frame { border-color: #ffffff; box-shadow: 0 0 36px rgba(254, 240, 138, 1), 0 0 65px rgba(239, 68, 68, 0.95); animation: superPortraitPunch 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
